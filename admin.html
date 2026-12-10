@@ -67,12 +67,30 @@
     .btn-success { background: var(--success); color: #fff; }
     .btn-danger { background: var(--danger); color: #fff; }
 
-    .table-wrap {
+    .table-wrap, .settings-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow-x: auto;
       box-shadow: var(--shadow-sm);
+    }
+    .settings-card { padding: 18px; }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .field-group { display: flex; flex-direction: column; gap: 5px; }
+    .field-group label { font-size: 0.82rem; font-weight: 800; color: var(--text-muted); }
+    .wa-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
     }
     table {
       width: 100%;
@@ -148,16 +166,17 @@
     <div>
       <h1>⚙️ لوحة تحكم منيو الأمير</h1>
     </div>
-    <div style="display: flex; gap: 8px;">
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
       <a href="index.html" class="btn btn-gold">👁️ عرض المنيو</a>
-      <button id="exportJsonBtn" class="btn btn-outline">⬇️ تصدير Backup JSON</button>
+      <button id="adminQrBtn" class="btn btn-outline">📱 QR Code للمنيو</button>
+      <button id="exportJsonBtn" class="btn btn-outline">⬇️ Backup JSON</button>
       <button id="logoutBtn" class="btn btn-outline" style="display: none;">خروج</button>
     </div>
   </header>
 
   <div id="modeBanner" class="mode-banner" style="display: none;"></div>
 
-  <!-- Login Screen (Only shown when Supabase is configured & user not signed in) -->
+  <!-- Login Screen -->
   <section id="loginSection" class="login-card" style="display: none;">
     <h2 style="margin-bottom: 6px; font-weight: 800;">تسجيل دخول الإدارة</h2>
     <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px;">ادخل بحساب الأدمن المسجل على Supabase</p>
@@ -172,10 +191,12 @@
   <main id="adminMain" class="container" style="display: none;">
     <div class="admin-tabs">
       <button class="cat-chip active" data-tab="items">📦 الأصناف والأسعار</button>
+      <button class="cat-chip" data-tab="categories">🗂️ الأقسام</button>
+      <button class="cat-chip" data-tab="settings">⚙️ إعدادات المحل والواتساب</button>
       <button class="cat-chip" data-tab="orders">🧾 سجل الطلبات</button>
     </div>
 
-    <!-- Tab: Items -->
+    <!-- Tab 1: Items -->
     <section id="tabItems">
       <div class="toolbar">
         <input type="search" id="adminSearch" placeholder="بحث بالاسم أو الشركة أو الكود..." style="flex: 1; min-width: 200px;" />
@@ -184,7 +205,6 @@
         <button id="resetLocalBtn" class="btn btn-outline" style="display: none;">↺ استعادة الأسعار الأصلية</button>
       </div>
 
-      <!-- Bulk % Price Adjust -->
       <div class="bulk-box">
         <strong style="font-size: 0.85rem;">⚡ تعديل جماعي سريع (%):</strong>
         <select id="bulkBrandSelect" class="form-input" style="width: auto;"></select>
@@ -210,7 +230,89 @@
       </div>
     </section>
 
-    <!-- Tab: Orders -->
+    <!-- Tab 2: Categories -->
+    <section id="tabCategories" style="display: none;">
+      <div class="toolbar">
+        <input type="text" id="newCatIcon" placeholder="أيقونة (مثلاً 🍕)" style="width: 110px;" />
+        <input type="text" id="newCatName" placeholder="اسم القسم الجديد..." style="flex: 1; min-width: 200px;" />
+        <button id="addCatBtn" class="btn btn-primary">+ إضافة قسم</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الأيقونة</th>
+              <th>اسم القسم</th>
+              <th>الكود</th>
+              <th>الترتيب</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="categoriesTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 3: Store & WhatsApp Settings -->
+    <section id="tabSettings" style="display: none;">
+      <form id="settingsForm" class="settings-card">
+        <h2 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 14px;">🏪 بيانات المحل والتواصل</h2>
+        <div class="settings-grid">
+          <div class="field-group">
+            <label>اسم المحل</label>
+            <input type="text" id="sName" class="form-input" required />
+          </div>
+          <div class="field-group">
+            <label>الوصف المختصر (تحت الاسم)</label>
+            <input type="text" id="sBio" class="form-input" />
+          </div>
+          <div class="field-group">
+            <label>رقم الاتصال المباشر</label>
+            <input type="text" id="sPhone" class="form-input" placeholder="01200478606" />
+          </div>
+          <div class="field-group">
+            <label>تاريخ آخر تحديث للأسعار</label>
+            <input type="date" id="sPriceDate" class="form-input" />
+          </div>
+          <div class="field-group" style="grid-column: 1 / -1;">
+            <label>العنوان</label>
+            <input type="text" id="sAddress" class="form-input" />
+          </div>
+          <div class="field-group">
+            <label>رابط خرائط جوجل (Google Maps)</label>
+            <input type="url" id="sMapsUrl" class="form-input" />
+          </div>
+          <div class="field-group">
+            <label>رابط صفحة الفيسبوك</label>
+            <input type="url" id="sFbUrl" class="form-input" />
+          </div>
+          <div class="field-group">
+            <label>رابط إنستجرام</label>
+            <input type="url" id="sIgUrl" class="form-input" />
+          </div>
+          <div class="field-group">
+            <label>لوجو المحل (ارفع صورة أو حط رابط)</label>
+            <input type="file" id="sLogoFile" accept="image/*" class="form-input" />
+            <input type="text" id="sLogoUrl" class="form-input" placeholder="assets/images/fb/logo.jpg" />
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px dashed var(--border); margin: 18px 0;" />
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
+          <h3 style="font-size: 0.98rem; font-weight: 800;">💬 أرقام واتساب استقبال الطلبات</h3>
+          <button type="button" id="addWaBtn" class="btn btn-outline">+ إضافة رقم واتساب</button>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 10px;">تقدر تغيّر الرقم، تضيف رقم جديد، أو تمسح أي رقم. لو سبت رقم واحد بس، هيتم الطلب عليه مباشرة بدون قائمة اختيار.</p>
+        <div id="waNumbersList" class="form-grid"></div>
+
+        <div style="margin-top: 16px;">
+          <button type="submit" class="btn btn-primary" style="padding: 12px 24px; font-size: 0.95rem;">💾 حفظ إعدادات المحل</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tab 4: Orders -->
     <section id="tabOrders" style="display: none;">
       <div class="table-wrap">
         <table>
@@ -260,6 +362,24 @@
 
         <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 12px; margin-top: 8px;">💾 حفظ الصنف</button>
       </form>
+    </div>
+  </div>
+
+  <!-- QR Code Modal (Admin Only) -->
+  <div id="adminQrOverlay" class="overlay">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="QR Code">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 style="font-weight: 800;">📱 QR Code للمنيو العام</h3>
+        <button id="closeAdminQrBtn" class="close-btn">✕</button>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px;">الكود ده بيفتح المنيو الإلكتروني مباشرة للعملاء (مع تتبع <code>?src=qr</code>)</p>
+      <div style="background: #fff; padding: 14px; border-radius: 14px; display: inline-block; border: 1px solid var(--border); margin-bottom: 12px;">
+        <img id="adminQrImg" alt="QR Code" width="220" height="220" style="display: block;" />
+      </div>
+      <div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+        <a id="adminDownloadQrBtn" class="btn btn-primary" download="alamir-menu-qr.png">⬇️ تحميل للطباعة</a>
+        <button id="adminCopyLinkBtn" class="btn btn-outline">🔗 نسخ رابط المنيو</button>
+      </div>
     </div>
   </div>
 

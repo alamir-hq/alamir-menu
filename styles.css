@@ -157,12 +157,11 @@ button, input, select, textarea {
   gap: 6px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(6px);
+  background: rgba(255, 255, 255, 0.18);
   font-size: 0.8rem;
   font-weight: 600;
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   transition: background 0.15s ease;
 }
 
@@ -360,12 +359,13 @@ button, input, select, textarea {
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  content-visibility: auto;
+  contain-intrinsic-size: 290px;
+  contain: layout style paint;
 }
 
 .product-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
 }
 
 .product-card.unavailable {
@@ -425,13 +425,12 @@ button, input, select, textarea {
   position: absolute;
   top: 8px;
   right: 8px;
-  background: rgba(26, 29, 33, 0.78);
+  background: rgba(26, 29, 33, 0.86);
   color: #fff;
   font-size: 0.7rem;
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 8px;
-  backdrop-filter: blur(4px);
   max-width: calc(100% - 16px);
   white-space: nowrap;
   overflow: hidden;

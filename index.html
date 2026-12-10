@@ -30,7 +30,6 @@
           </div>
         </div>
         <div class="hero-actions">
-          <button id="qrBtn" class="icon-btn" title="عرض QR Code للمنيو" aria-label="QR Code">📱</button>
           <button id="themeBtn" class="icon-btn" title="تغيير المظهر" aria-label="تغيير المظهر">🌙</button>
         </div>
       </div>
@@ -68,6 +67,7 @@
     </div>
 
     <div id="productsGrid" class="products-grid"></div>
+    <div id="loadMoreSentinel" style="height: 1px;"></div>
     <div id="emptyState" class="empty-state" style="display: none;">
       <div style="font-size: 2.5rem; margin-bottom: 8px;">🔎</div>
       <h3>مفيش أصناف مطابقة للبحث ده</h3>
@@ -118,24 +118,6 @@
         <button id="sendWhatsappBtn" class="whatsapp-btn">
           <span>💬 إرسال الطلب عبر واتساب</span>
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- QR Modal -->
-  <div id="qrOverlay" class="overlay">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-label="QR Code">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-        <h3 style="font-weight: 800;">📱 QR Code للمنيو</h3>
-        <button id="closeQrBtn" class="close-btn">✕</button>
-      </div>
-      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px;">امسح الكود بكاميرا الموبايل لفتح منيو الأمير للتجارة والتوزيع مباشرة</p>
-      <div id="qrImageWrap" style="background: #fff; padding: 14px; border-radius: 14px; display: inline-block; border: 1px solid var(--border); margin-bottom: 12px;">
-        <img id="qrImg" alt="QR Code" width="220" height="220" style="display: block;" />
-      </div>
-      <div style="display: flex; gap: 8px; justify-content: center;">
-        <a id="downloadQrBtn" class="add-btn" download="alamir-menu-qr.png" style="display: inline-block; padding: 9px 16px;">⬇️ تحميل للطباعة</a>
-        <button id="copyLinkBtn" class="cat-chip" style="padding: 8px 14px;">🔗 نسخ الرابط</button>
       </div>
     </div>
   </div>

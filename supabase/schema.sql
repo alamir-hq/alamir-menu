@@ -79,10 +79,18 @@ create trigger orders_throttle
   before insert on public.orders
   for each row execute function public.orders_throttle();
 
--- 5. إعدادات المحل وتاريخ آخر تحديث للأسعار
+-- 5. إعدادات المحل الكاملة (الاسم، الوصف، العنوان، أرقام الواتساب، السوشيال، اللوجو، تاريخ التحديث)
 create table if not exists public.store_settings (
   id int primary key default 1 check (id = 1),
   name text not null default 'الأمير للتجارة والتوزيع',
+  bio text default 'لبيع مستلزمات المطاعم — صوصات، أجبان، خامات، ولحوم مصنعة — جملة وقطاعي',
+  address text default 'عمارة 322 منطقة (أ) تقاطع آخر شارع الثروة المعدنية مع شارع الضغط - البوابة الأولى - حدائق الأهرام - الجيزة',
+  maps_url text default 'https://maps.app.goo.gl/GYQ4i8Jr8ha39gHcA',
+  phone text default '01200478606',
+  facebook_url text default 'https://www.facebook.com/profile.php?id=100063768893614',
+  instagram_url text default 'https://www.instagram.com/alamirtrade2',
+  logo text default 'assets/images/fb/logo.jpg',
+  whatsapp_numbers jsonb not null default '[{"label":"واتساب الطلبات 1 (01200478606)","number":"201200478606"},{"label":"واتساب الطلبات 2 (01272826200)","number":"201272826200"}]'::jsonb,
   price_list_date text not null default '2026-04-01',
   updated_at timestamptz not null default now()
 );

@@ -9,7 +9,8 @@
     accessToken: null,
     search: '',
     catFilter: 'all',
-    orders: []
+    orders: [],
+    waNumbers: []
   };
 
   function isSupabaseEnabled() {
@@ -25,7 +26,7 @@
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    t._timer = setTimeout(() => t.classList.remove('show'), 2400);
   }
 
   function sbHeaders(extra = {}) {
@@ -37,7 +38,6 @@
     };
   }
 
-  // Client-side WebP compression (max width 400px, quality 0.78 -> ~30-50 KB)
   async function compressImageToWebP(file) {
     const img = await createImageBitmap(file);
     const maxW = 400;
@@ -49,14 +49,13 @@
     canvas.height = h;
     const ctx = canvas.getContext('2d');
     ctx.drawImage(img, 0, 0, w, h);
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.78));
-    return blob;
+    return await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.78));
   }
 
-  async function uploadImage(file, itemId) {
+  async function uploadImage(file, prefix) {
     const webpBlob = await compressImageToWebP(file);
     if (isSupabaseEnabled() && state.accessToken) {
-      const path = `${itemId}_${Date.now()}.webp`;
+      const path = `${prefix}_${Date.now()}.webp`;
       const res = await fetch(`${CFG.SUPABASE_URL}/storage/v1/object/${CFG.STORAGE_BUCKET}/${path}`, {
         method: 'POST',
         headers: {
@@ -70,7 +69,6 @@
       if (!res.ok) throw new Error('Image upload failed');
       return `${CFG.SUPABASE_URL}/storage/v1/object/public/${CFG.STORAGE_BUCKET}/${path}`;
     }
-    // Local preview mode: convert compressed WebP to data URL
     return await new Promise(resolve => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result);
@@ -80,19 +78,28 @@
 
   async function loadData() {
     if (isSupabaseEnabled()) {
-      const [catRes, itemRes, ordRes] = await Promise.all([
+      const [catRes, itemRes, setRes, ordRes] = await Promise.all([
         fetch(`${CFG.SUPABASE_URL}/rest/v1/categories?select=*&order=sort_order.asc`, { headers: sbHeaders() }),
         fetch(`${CFG.SUPABASE_URL}/rest/v1/items?select=*&is_archived=eq.false&order=id.asc`, { headers: sbHeaders() }),
+        fetch(`${CFG.SUPABASE_URL}/rest/v1/store_settings?select=*&limit=1`, { headers: sbHeaders() }),
         fetch(`${CFG.SUPABASE_URL}/rest/v1/orders?select=*&order=created_at.desc&limit=50`, { headers: sbHeaders() })
       ]);
-      const [categories, items, orders] = await Promise.all([catRes.json(), itemRes.json(), ordRes.ok ? ordRes.json() : []]);
+      const [categories, items, settings, orders] = await Promise.all([
+        catRes.json(),
+        itemRes.json(),
+        setRes.ok ? setRes.json() : [],
+        ordRes.ok ? ordRes.json() : []
+      ]);
       const fallback = await (await fetch(CFG.FALLBACK_JSON_URL || 'data/menu.json')).json();
-      state.menu = { store: fallback.store, categories, items };
-      state.orders = orders;
+      state.menu = {
+        store: { ...(fallback.store || {}), ...((settings && settings[0]) || {}) },
+        categories,
+        items
+      };
+      state.orders = Array.isArray(orders) ? orders : [];
       return;
     }
 
-    // Local preview mode
     const local = localStorage.getItem(LOCAL_MENU_KEY);
     if (local) {
       state.menu = JSON.parse(local);
@@ -108,7 +115,7 @@
   }
 
   function persistLocal() {
-    state.menu.store.price_list_date = new Date().toISOString().slice(0, 10);
+    state.menu.store.price_list_date = state.menu.store.price_list_date || new Date().toISOString().slice(0, 10);
     localStorage.setItem(LOCAL_MENU_KEY, JSON.stringify(state.menu));
   }
 
@@ -123,13 +130,14 @@
         body: JSON.stringify(item)
       });
       if (!res.ok) throw new Error('Save failed');
-      // Update last updated date
+      const today = new Date().toISOString().slice(0, 10);
       await fetch(`${CFG.SUPABASE_URL}/rest/v1/store_settings?id=eq.1`, {
         method: 'PATCH',
         headers: sbHeaders(),
-        body: JSON.stringify({ price_list_date: new Date().toISOString().slice(0, 10) })
+        body: JSON.stringify({ price_list_date: today })
       }).catch(() => {});
     } else {
+      state.menu.store.price_list_date = new Date().toISOString().slice(0, 10);
       persistLocal();
     }
   }
@@ -139,16 +147,16 @@
     const fCategory = document.getElementById('fCategory');
     const bulkBrand = document.getElementById('bulkBrandSelect');
 
-    catFilter.innerHTML = `<option value="all">كل الأقسام (${state.menu.items.length})</option>` +
-      state.menu.categories.map(c => `<option value="${c.id}">${c.icon || ''} ${c.name}</option>`).join('');
+    catFilter.innerHTML = `<option value="all">كل الأقسام (${state.menu.items.filter(i => !i.is_archived).length})</option>` +
+      state.menu.categories.map(c => `<option value="${escapeHtml(c.id)}">${c.icon || ''} ${escapeHtml(c.name)}</option>`).join('');
 
     fCategory.innerHTML = state.menu.categories
-      .map(c => `<option value="${c.id}">${c.icon || ''} ${c.name}</option>`)
+      .map(c => `<option value="${escapeHtml(c.id)}">${c.icon || ''} ${escapeHtml(c.name)}</option>`)
       .join('');
 
     const brands = [...new Set(state.menu.items.map(i => i.brand).filter(Boolean))];
     bulkBrand.innerHTML = `<option value="all">كل الأصناف</option>` +
-      brands.map(b => `<option value="${b}">${b}</option>`).join('');
+      brands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
   }
 
   function renderTable() {
@@ -160,16 +168,14 @@
     const rows = state.menu.items.filter(item => {
       if (item.is_archived) return false;
       if (state.catFilter !== 'all' && item.category_id !== state.catFilter) return false;
-      if (q) {
-        return `${item.id} ${item.name} ${item.brand}`.toLowerCase().includes(q);
-      }
+      if (q) return `${item.id} ${item.name} ${item.brand}`.toLowerCase().includes(q);
       return true;
     });
 
     tbody.innerHTML = rows.map(item => `
       <tr>
         <td>
-          ${item.image ? `<img class="thumb" src="${escapeHtml(item.image)}" alt="" />` : `<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.2rem;">📦</div>`}
+          ${item.image ? `<img class="thumb" src="${escapeHtml(item.image)}" alt="" loading="lazy" />` : `<div class="thumb" style="display:flex;align-items:center;justify-content:center;font-size:1.2rem;">📦</div>`}
         </td>
         <td>
           <div style="font-weight:800;">${escapeHtml(item.name)}</div>
@@ -196,7 +202,6 @@
       </tr>
     `).join('');
 
-    // Inline price save
     tbody.querySelectorAll('[data-save-price]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const id = btn.dataset.savePrice;
@@ -210,16 +215,12 @@
       });
     });
 
-    // Save price on Enter key
     tbody.querySelectorAll('.price-input').forEach(inp => {
       inp.addEventListener('keydown', e => {
-        if (e.key === 'Enter') {
-          tbody.querySelector(`[data-save-price="${inp.dataset.priceId}"]`)?.click();
-        }
+        if (e.key === 'Enter') tbody.querySelector(`[data-save-price="${inp.dataset.priceId}"]`)?.click();
       });
     });
 
-    // Toggle availability
     tbody.querySelectorAll('[data-toggle-id]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const item = state.menu.items.find(i => i.id === btn.dataset.toggleId);
@@ -230,12 +231,10 @@
       });
     });
 
-    // Edit modal
     tbody.querySelectorAll('[data-edit-id]').forEach(btn => {
       btn.addEventListener('click', () => openItemModal(state.menu.items.find(i => i.id === btn.dataset.editId)));
     });
 
-    // Soft delete (archive)
     tbody.querySelectorAll('[data-archive-id]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const item = state.menu.items.find(i => i.id === btn.dataset.archiveId);
@@ -246,6 +245,140 @@
         showToast('تم إخفاء الصنف');
       });
     });
+  }
+
+  // Categories Manager
+  function renderCategoriesTab() {
+    const tbody = document.getElementById('categoriesTableBody');
+    tbody.innerHTML = state.menu.categories.map((c, idx) => `
+      <tr>
+        <td><input type="text" class="price-input" style="width:60px;" value="${escapeHtml(c.icon || '📦')}" data-cat-icon="${escapeHtml(c.id)}" /></td>
+        <td><input type="text" class="form-input" value="${escapeHtml(c.name)}" data-cat-name="${escapeHtml(c.id)}" /></td>
+        <td style="color:var(--text-muted);font-family:monospace;">${escapeHtml(c.id)}</td>
+        <td><input type="number" class="price-input" style="width:64px;" value="${c.sort_order ?? idx + 1}" data-cat-order="${escapeHtml(c.id)}" /></td>
+        <td>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-success" style="padding:5px 10px;" data-save-cat="${escapeHtml(c.id)}">حفظ</button>
+            <button class="btn btn-outline" style="padding:5px 10px;color:var(--danger);" data-del-cat="${escapeHtml(c.id)}">🗑️</button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+
+    tbody.querySelectorAll('[data-save-cat]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.saveCat;
+        const icon = tbody.querySelector(`[data-cat-icon="${id}"]`).value.trim() || '📦';
+        const name = tbody.querySelector(`[data-cat-name="${id}"]`).value.trim();
+        const sort_order = Number(tbody.querySelector(`[data-cat-order="${id}"]`).value) || 0;
+        if (!name) return showToast('اكتب اسم القسم');
+
+        const cat = state.menu.categories.find(c => c.id === id);
+        cat.icon = icon; cat.name = name; cat.sort_order = sort_order;
+
+        if (isSupabaseEnabled()) {
+          const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/categories?id=eq.${encodeURIComponent(id)}`, {
+            method: 'PATCH',
+            headers: sbHeaders(),
+            body: JSON.stringify({ icon, name, sort_order })
+          });
+          if (!res.ok) return showToast('فشل حفظ القسم');
+        } else {
+          persistLocal();
+        }
+        populateSelects();
+        renderTable();
+        showToast('تم حفظ القسم بنجاح');
+      });
+    });
+
+    tbody.querySelectorAll('[data-del-cat]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.delCat;
+        const used = state.menu.items.some(i => !i.is_archived && i.category_id === id);
+        if (used) return showToast('لا يمكن حذف قسم فيه أصناف — انقل أو أخفي الأصناف الأول');
+        if (!confirm('حذف هذا القسم؟')) return;
+
+        if (isSupabaseEnabled()) {
+          const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/categories?id=eq.${encodeURIComponent(id)}`, {
+            method: 'DELETE',
+            headers: sbHeaders()
+          });
+          if (!res.ok) return showToast('فشل حذف القسم');
+        }
+        state.menu.categories = state.menu.categories.filter(c => c.id !== id);
+        if (!isSupabaseEnabled()) persistLocal();
+        populateSelects();
+        renderCategoriesTab();
+        showToast('تم حذف القسم');
+      });
+    });
+  }
+
+  // Store & WhatsApp Settings Manager
+  function renderWaNumbers() {
+    const wrap = document.getElementById('waNumbersList');
+    wrap.textContent = '';
+    if (!state.waNumbers.length) {
+      const p = document.createElement('p');
+      p.style.cssText = 'color:var(--danger);font-size:0.84rem;font-weight:700;';
+      p.textContent = 'مفيش أرقام واتساب مضافة — اضغط "+ إضافة رقم واتساب" لإضافة رقم.';
+      wrap.appendChild(p);
+      return;
+    }
+    state.waNumbers.forEach((w, idx) => {
+      const row = document.createElement('div');
+      row.className = 'wa-row';
+
+      const lblInput = document.createElement('input');
+      lblInput.type = 'text';
+      lblInput.className = 'form-input';
+      lblInput.style.flex = '1';
+      lblInput.placeholder = 'الوصف (مثلاً: واتساب الطلبات 1)';
+      lblInput.value = w.label || '';
+      lblInput.addEventListener('input', () => (state.waNumbers[idx].label = lblInput.value));
+
+      const numInput = document.createElement('input');
+      numInput.type = 'text';
+      numInput.className = 'form-input';
+      numInput.style.flex = '1';
+      numInput.placeholder = 'الرقم (مثلاً: 01200478606)';
+      numInput.value = w.number || '';
+      numInput.addEventListener('input', () => (state.waNumbers[idx].number = numInput.value));
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn btn-outline';
+      delBtn.style.color = 'var(--danger)';
+      delBtn.textContent = '🗑️ حذف';
+      delBtn.addEventListener('click', () => {
+        state.waNumbers.splice(idx, 1);
+        renderWaNumbers();
+      });
+
+      row.append(lblInput, numInput, delBtn);
+      wrap.appendChild(row);
+    });
+  }
+
+  function populateSettingsForm() {
+    const s = state.menu.store || {};
+    document.getElementById('sName').value = s.name || '';
+    document.getElementById('sBio').value = s.bio || '';
+    document.getElementById('sPhone').value = s.phone || (s.phones && s.phones[0]) || '';
+    document.getElementById('sPriceDate').value = s.price_list_date || '';
+    document.getElementById('sAddress').value = s.address || (s.branches && s.branches[0] && s.branches[0].address) || '';
+    document.getElementById('sMapsUrl').value = s.maps_url || (s.branches && s.branches[0] && s.branches[0].google_maps_url) || '';
+    document.getElementById('sFbUrl').value = s.facebook_url || '';
+    document.getElementById('sIgUrl').value = s.instagram_url || s.instagram || '';
+    document.getElementById('sLogoUrl').value = s.logo || '';
+    document.getElementById('sLogoFile').value = '';
+
+    const rawWa = Array.isArray(s.whatsapp_numbers) && s.whatsapp_numbers.length
+      ? s.whatsapp_numbers
+      : (CFG.DEFAULT_WHATSAPP || []);
+    state.waNumbers = rawWa.map(w => ({ label: w.label || '', number: w.number || '' }));
+    renderWaNumbers();
   }
 
   function renderOrders() {
@@ -261,10 +394,8 @@
       tbody.appendChild(tr);
       return;
     }
-    // Safe DOM construction (textContent only) to prevent Stored XSS from customer order fields
     state.orders.forEach(o => {
       const tr = document.createElement('tr');
-
       const tdDate = document.createElement('td');
       tdDate.textContent = o.created_at ? new Date(o.created_at).toLocaleString('ar-EG') : '—';
 
@@ -312,6 +443,26 @@
     document.getElementById('itemModal').classList.add('open');
   }
 
+  function initAdminQR() {
+    const overlay = document.getElementById('adminQrOverlay');
+    const qrImg = document.getElementById('adminQrImg');
+    const dlBtn = document.getElementById('adminDownloadQrBtn');
+    const publicMenuUrl = `${window.location.origin}/?src=qr`;
+
+    document.getElementById('adminQrBtn').addEventListener('click', () => {
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=12&data=${encodeURIComponent(publicMenuUrl)}`;
+      qrImg.src = qrApi;
+      dlBtn.href = qrApi;
+      overlay.classList.add('open');
+    });
+    document.getElementById('closeAdminQrBtn').addEventListener('click', () => overlay.classList.remove('open'));
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+    document.getElementById('adminCopyLinkBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(`${window.location.origin}/`);
+      showToast('تم نسخ رابط المنيو!');
+    });
+  }
+
   async function initDashboard() {
     document.getElementById('loginSection').style.display = 'none';
     document.getElementById('adminMain').style.display = 'block';
@@ -319,7 +470,7 @@
     const banner = document.getElementById('modeBanner');
     if (!isSupabaseEnabled()) {
       banner.style.display = 'block';
-      banner.textContent = '🧪 وضع التجربة المحلي: التعديلات بتتحفظ على جهازك وتسمّع فوراً في المنيو — وللنشر أونلاين اربط Supabase من config.js (راجع DEPLOY_GUIDE.md).';
+      banner.textContent = '🧪 وضع التجربة المحلي: التعديلات بتتحفظ على جهازك وتسمّع فوراً في المنيو.';
       document.getElementById('resetLocalBtn').style.display = 'inline-flex';
     } else {
       document.getElementById('logoutBtn').style.display = 'inline-flex';
@@ -328,10 +479,14 @@
     await loadData();
     populateSelects();
     renderTable();
+    renderCategoriesTab();
+    populateSettingsForm();
     renderOrders();
   }
 
   function initEvents() {
+    initAdminQR();
+
     document.getElementById('adminSearch').addEventListener('input', e => {
       state.search = e.target.value;
       renderTable();
@@ -341,13 +496,96 @@
       renderTable();
     });
 
+    const tabMap = {
+      items: 'tabItems',
+      categories: 'tabCategories',
+      settings: 'tabSettings',
+      orders: 'tabOrders'
+    };
+
     document.querySelectorAll('[data-tab]').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        document.getElementById('tabItems').style.display = btn.dataset.tab === 'items' ? 'block' : 'none';
-        document.getElementById('tabOrders').style.display = btn.dataset.tab === 'orders' ? 'block' : 'none';
+        Object.entries(tabMap).forEach(([key, elId]) => {
+          document.getElementById(elId).style.display = btn.dataset.tab === key ? 'block' : 'none';
+        });
       });
+    });
+
+    // Add category
+    document.getElementById('addCatBtn').addEventListener('click', async () => {
+      const icon = document.getElementById('newCatIcon').value.trim() || '📦';
+      const name = document.getElementById('newCatName').value.trim();
+      if (!name) return showToast('اكتب اسم القسم أولاً');
+      const id = `cat_${Date.now()}`;
+      const sort_order = state.menu.categories.length + 1;
+      const newCat = { id, name, icon, sort_order };
+
+      if (isSupabaseEnabled()) {
+        const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/categories`, {
+          method: 'POST',
+          headers: sbHeaders(),
+          body: JSON.stringify(newCat)
+        });
+        if (!res.ok) return showToast('فشل إضافة القسم');
+      }
+      state.menu.categories.push(newCat);
+      if (!isSupabaseEnabled()) persistLocal();
+      document.getElementById('newCatName').value = '';
+      document.getElementById('newCatIcon').value = '';
+      populateSelects();
+      renderCategoriesTab();
+      showToast('تمت إضافة القسم بنجاح');
+    });
+
+    // Add WhatsApp number row
+    document.getElementById('addWaBtn').addEventListener('click', () => {
+      state.waNumbers.push({ label: `واتساب الطلبات ${state.waNumbers.length + 1}`, number: '' });
+      renderWaNumbers();
+    });
+
+    // Save Store & WhatsApp settings
+    document.getElementById('settingsForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      let logoUrl = document.getElementById('sLogoUrl').value.trim();
+      const logoFile = document.getElementById('sLogoFile');
+      if (logoFile.files && logoFile.files[0]) {
+        showToast('جاري ضغط ورفع اللوجو...');
+        logoUrl = await uploadImage(logoFile.files[0], 'store_logo');
+      }
+
+      const cleanedWa = state.waNumbers
+        .map(w => ({ label: (w.label || '').trim(), number: (w.number || '').trim() }))
+        .filter(w => w.number);
+
+      if (!cleanedWa.length) return showToast('لازم يكون فيه رقم واتساب واحد على الأقل');
+
+      const payload = {
+        name: document.getElementById('sName').value.trim(),
+        bio: document.getElementById('sBio').value.trim(),
+        phone: document.getElementById('sPhone').value.trim(),
+        price_list_date: document.getElementById('sPriceDate').value.trim() || new Date().toISOString().slice(0, 10),
+        address: document.getElementById('sAddress').value.trim(),
+        maps_url: document.getElementById('sMapsUrl').value.trim(),
+        facebook_url: document.getElementById('sFbUrl').value.trim(),
+        instagram_url: document.getElementById('sIgUrl').value.trim(),
+        logo: logoUrl,
+        whatsapp_numbers: cleanedWa
+      };
+
+      if (isSupabaseEnabled()) {
+        const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/store_settings?id=eq.1`, {
+          method: 'PATCH',
+          headers: sbHeaders(),
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) return showToast('فشل حفظ الإعدادات — تأكد من تسجيل الدخول كأدمن');
+      }
+      state.menu.store = { ...state.menu.store, ...payload };
+      if (!isSupabaseEnabled()) persistLocal();
+      document.getElementById('sLogoUrl').value = logoUrl;
+      showToast('✅ تم حفظ إعدادات المحل وأرقام الواتساب بنجاح!');
     });
 
     document.getElementById('addItemBtn').addEventListener('click', () => openItemModal(null));
@@ -395,7 +633,6 @@
       showToast(isNew ? 'تمت إضافة الصنف بنجاح!' : 'تم حفظ التعديلات بنجاح!');
     });
 
-    // Bulk % adjust with preview + atomic RPC when Supabase is connected
     document.getElementById('applyBulkBtn').addEventListener('click', async () => {
       const brand = document.getElementById('bulkBrandSelect').value;
       const pct = Number(document.getElementById('bulkPercentInput').value);
@@ -426,7 +663,6 @@
       showToast(`تم تعديل أسعار ${targets.length} صنف بنسبة ${pct}%`);
     });
 
-    // Export JSON Backup
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state.menu, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -441,7 +677,6 @@
       location.reload();
     });
 
-    // Supabase Auth login
     document.getElementById('loginForm').addEventListener('submit', async e => {
       e.preventDefault();
       const email = document.getElementById('loginEmail').value;

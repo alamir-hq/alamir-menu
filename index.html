@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأمير للتجارة والتوزيع — المنيو الإلكتروني</title>
+  <meta name="description" content="قائمة أسعار الأمير للتجارة والتوزيع — مستلزمات المطاعم، صوصات، مجمدات، أجبان، بطاطس، مخبوزات، آيس كريم، توابل — جملة وقطاعي." />
+  <meta name="theme-color" content="#C8102E" />
+  <meta property="og:title" content="الأمير للتجارة والتوزيع — المنيو الإلكتروني" />
+  <meta property="og:description" content="تصفح أحدث قائمة أسعار الصوصات والمجمدات والأجبان والمخبوزات والتوابل واطلب مباشرة عبر واتساب." />
+  <meta property="og:image" content="assets/images/fb/logo.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/jpeg" href="assets/images/fb/logo.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div class="brand-wrap">
+          <img id="storeLogo" class="brand-logo" src="assets/images/fb/logo.jpg" alt="الأمير للتجارة والتوزيع" onerror="this.style.display='none'" />
+          <div>
+            <h1 id="storeName" class="brand-title">الأمير للتجارة والتوزيع</h1>
+            <p id="storeBio" class="brand-sub">مستلزمات المطاعم — صوصات، مجمدات، أجبان، مخبوزات — جملة وقطاعي</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button id="qrBtn" class="icon-btn" title="عرض QR Code للمنيو" aria-label="QR Code">📱</button>
+          <button id="themeBtn" class="icon-btn" title="تغيير المظهر" aria-label="تغيير المظهر">🌙</button>
+          <a href="admin.html" class="icon-btn" title="لوحة التحكم (الأدمن)" aria-label="لوحة التحكم">⚙️</a>
+        </div>
+      </div>
+
+      <div class="store-meta" id="storeMeta">
+        <a id="mapsLink" class="meta-pill" href="https://maps.app.goo.gl/GYQ4i8Jr8ha39gHcA" target="_blank" rel="noopener">📍 حدائق الأهرام – البوابة الأولى</a>
+        <a id="phoneLink" class="meta-pill" href="tel:01200478606">📞 01200478606</a>
+        <a id="waDirectLink" class="meta-pill gold" href="https://wa.me/201200478606" target="_blank" rel="noopener">💬 واتساب مباشر</a>
+        <a id="fbLink" class="meta-pill" href="https://www.facebook.com/profile.php?id=100063768893614" target="_blank" rel="noopener">📘 فيسبوك</a>
+        <a id="igLink" class="meta-pill" href="https://www.instagram.com/alamirtrade2" target="_blank" rel="noopener">📸 إنستجرام</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Search & Filters -->
+  <section class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="search-row">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="searchInput" placeholder="ابحث بالصنف أو الشركة (مثلاً: فرانكس، إيلو، شيدر، برجر...)" autocomplete="off" />
+          <button id="clearSearch" class="clear-search" aria-label="مسح البحث">✕</button>
+        </div>
+      </div>
+      <div id="categoriesBar" class="categories-scroll" role="tablist"></div>
+      <div id="brandsBar" class="brands-scroll" style="display: none;"></div>
+    </div>
+  </section>
+
+  <!-- Products Grid -->
+  <main class="container">
+    <div class="results-bar">
+      <span id="resultsCount">جاري تحميل المنيو...</span>
+      <span id="lastUpdateBadge" class="update-badge">آخر تحديث للأسعار: 2026-04-01</span>
+    </div>
+
+    <div id="productsGrid" class="products-grid"></div>
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">🔎</div>
+      <h3>مفيش أصناف مطابقة للبحث ده</h3>
+      <p>جرب تكتب كلمة تانية أو اختار قسم "الكل".</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-info">
+    <p id="footerAddress">عمارة 322 منطقة (أ) تقاطع آخر شارع الثروة المعدنية مع شارع الضغط – البوابة الأولى – حدائق الأهرام – الجيزة</p>
+    <p style="margin-top: 6px;">الأسعار قابلة للتغيير حسب تحديثات السوق — <a href="admin.html">دخول الإدارة</a></p>
+  </footer>
+
+  <!-- Floating Cart Bar -->
+  <div id="cartBar" class="cart-bar" role="button" tabindex="0">
+    <div class="cart-bar-left">
+      <span id="cartCountBadge" class="cart-count-badge">0</span>
+      <div>
+        <div style="font-weight: 800; font-size: 0.95rem;">عرض السلة والطلب</div>
+        <div style="font-size: 0.76rem; opacity: 0.9;">اضغط لإرسال الطلب على واتساب</div>
+      </div>
+    </div>
+    <div id="cartTotalBar" style="font-size: 1.05rem; font-weight: 900;">0 ج.م</div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartOverlay" class="overlay">
+    <div class="drawer" role="dialog" aria-modal="true" aria-label="سلة المشتريات">
+      <div class="drawer-header">
+        <h2>🛒 سلة الطلبات</h2>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button id="clearCartBtn" class="close-btn" title="تفريغ السلة" style="width: auto; padding: 0 10px; font-size: 0.78rem; color: var(--danger);">تفريغ</button>
+          <button id="closeCartBtn" class="close-btn" aria-label="إغلاق">✕</button>
+        </div>
+      </div>
+      <div id="cartItemsList" class="drawer-body"></div>
+      <div class="drawer-footer">
+        <div class="form-grid">
+          <select id="waTargetSelect" class="form-input"></select>
+          <input type="text" id="customerName" class="form-input" placeholder="الاسم (اختياري)" />
+          <input type="text" id="customerNotes" class="form-input" placeholder="ملاحظات أو عنوان التوصيل (اختياري)" />
+        </div>
+        <div class="total-row">
+          <span>الإجمالي التقديري:</span>
+          <span id="cartTotalDrawer" style="color: var(--primary);">0 ج.م</span>
+        </div>
+        <p id="cartDisclaimer" class="disclaimer-note">* ده طلب مبدئي للتأكيد — الأسعار قابلة للتغيير (آخر تحديث: 2026-04-01).</p>
+        <button id="sendWhatsappBtn" class="whatsapp-btn">
+          <span>💬 إرسال الطلب عبر واتساب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR Modal -->
+  <div id="qrOverlay" class="overlay">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="QR Code">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h3 style="font-weight: 800;">📱 QR Code للمنيو</h3>
+        <button id="closeQrBtn" class="close-btn">✕</button>
+      </div>
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px;">امسح الكود بكاميرا الموبايل لفتح منيو الأمير للتجارة والتوزيع مباشرة</p>
+      <div id="qrImageWrap" style="background: #fff; padding: 14px; border-radius: 14px; display: inline-block; border: 1px solid var(--border); margin-bottom: 12px;">
+        <img id="qrImg" alt="QR Code" width="220" height="220" style="display: block;" />
+      </div>
+      <div style="display: flex; gap: 8px; justify-content: center;">
+        <a id="downloadQrBtn" class="add-btn" download="alamir-menu-qr.png" style="display: inline-block; padding: 9px 16px;">⬇️ تحميل للطباعة</a>
+        <button id="copyLinkBtn" class="cat-chip" style="padding: 8px 14px;">🔗 نسخ الرابط</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

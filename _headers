@@ -1,0 +1,15 @@
+/data/menu.json
+  Cache-Control: public, max-age=300
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/styles.css
+  Cache-Control: public, max-age=86400
+
+/app.js
+  Cache-Control: public, max-age=86400
+
+/admin.html
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store

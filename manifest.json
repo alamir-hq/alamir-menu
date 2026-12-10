@@ -1,0 +1,17 @@
+{
+  "name": "الأمير للتجارة والتوزيع — المنيو الإلكتروني",
+  "short_name": "منيو الأمير",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#C8102E",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "assets/images/fb/logo.jpg",
+      "sizes": "200x200",
+      "type": "image/jpeg"
+    }
+  ]
+}

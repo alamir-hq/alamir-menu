@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم — الأمير للتجارة والتوزيع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { padding-bottom: 40px; }
+    .admin-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .admin-header h1 { font-size: 1.2rem; font-weight: 800; }
+    .mode-banner {
+      background: var(--gold-soft);
+      border-bottom: 1px solid var(--gold);
+      padding: 10px 16px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .toolbar input, .toolbar select {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+    .btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-gold { background: var(--gold); color: #1A1D21; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--bg);
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .thumb {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .price-input {
+      width: 84px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-weight: 800;
+      text-align: center;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .price-input:focus { border-color: var(--primary); outline: none; }
+    .switch-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .switch-btn.on { background: #DCFCE7; color: #15803D; }
+    .switch-btn.off { background: #FEE2E2; color: #B91C1C; }
+
+    .login-card {
+      max-width: 400px;
+      margin: 60px auto;
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+    .bulk-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="admin-header">
+    <div>
+      <h1>⚙️ لوحة تحكم منيو الأمير</h1>
+    </div>
+    <div style="display: flex; gap: 8px;">
+      <a href="index.html" class="btn btn-gold">👁️ عرض المنيو</a>
+      <button id="exportJsonBtn" class="btn btn-outline">⬇️ تصدير Backup JSON</button>
+      <button id="logoutBtn" class="btn btn-outline" style="display: none;">خروج</button>
+    </div>
+  </header>
+
+  <div id="modeBanner" class="mode-banner" style="display: none;"></div>
+
+  <!-- Login Screen (Only shown when Supabase is configured & user not signed in) -->
+  <section id="loginSection" class="login-card" style="display: none;">
+    <h2 style="margin-bottom: 6px; font-weight: 800;">تسجيل دخول الإدارة</h2>
+    <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 16px;">ادخل بحساب الأدمن المسجل على Supabase</p>
+    <form id="loginForm" class="form-grid">
+      <input type="email" id="loginEmail" class="form-input" placeholder="البريد الإلكتروني" required />
+      <input type="password" id="loginPassword" class="form-input" placeholder="كلمة المرور" required />
+      <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 11px;">دخول</button>
+    </form>
+  </section>
+
+  <!-- Main Admin Dashboard -->
+  <main id="adminMain" class="container" style="display: none;">
+    <div class="admin-tabs">
+      <button class="cat-chip active" data-tab="items">📦 الأصناف والأسعار</button>
+      <button class="cat-chip" data-tab="orders">🧾 سجل الطلبات</button>
+    </div>
+
+    <!-- Tab: Items -->
+    <section id="tabItems">
+      <div class="toolbar">
+        <input type="search" id="adminSearch" placeholder="بحث بالاسم أو الشركة أو الكود..." style="flex: 1; min-width: 200px;" />
+        <select id="adminCatFilter"></select>
+        <button id="addItemBtn" class="btn btn-primary">+ إضافة صنف جديد</button>
+        <button id="resetLocalBtn" class="btn btn-outline" style="display: none;">↺ استعادة الأسعار الأصلية</button>
+      </div>
+
+      <!-- Bulk % Price Adjust -->
+      <div class="bulk-box">
+        <strong style="font-size: 0.85rem;">⚡ تعديل جماعي سريع (%):</strong>
+        <select id="bulkBrandSelect" class="form-input" style="width: auto;"></select>
+        <input type="number" id="bulkPercentInput" class="price-input" placeholder="مثلاً 10" step="1" />
+        <button id="applyBulkBtn" class="btn btn-gold">تطبيق النسبة %</button>
+        <span style="font-size: 0.78rem; color: var(--text-muted);">(رقم موجب للزيادة، سالب للتخفيض)</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الصورة</th>
+              <th>الصنف والشركة</th>
+              <th>القسم</th>
+              <th>السعر (ج.م)</th>
+              <th>الحالة</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="itemsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab: Orders -->
+    <section id="tabOrders" style="display: none;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>العميل</th>
+              <th>الأصناف</th>
+              <th>الإجمالي</th>
+              <th>ملاحظات</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Item Modal -->
+  <div id="itemModal" class="overlay">
+    <div class="drawer" style="max-width: 500px; border-radius: 18px; margin: auto;">
+      <div class="drawer-header">
+        <h2 id="modalTitle">إضافة صنف جديد</h2>
+        <button id="closeModalBtn" class="close-btn">✕</button>
+      </div>
+      <form id="itemForm" class="drawer-body form-grid">
+        <input type="hidden" id="editItemId" />
+        <label style="font-size: 0.82rem; font-weight: 700;">اسم الصنف</label>
+        <input type="text" id="fName" class="form-input" required />
+
+        <label style="font-size: 0.82rem; font-weight: 700;">القسم</label>
+        <select id="fCategory" class="form-input" required></select>
+
+        <label style="font-size: 0.82rem; font-weight: 700;">الشركة / الماركة</label>
+        <input type="text" id="fBrand" class="form-input" required />
+
+        <label style="font-size: 0.82rem; font-weight: 700;">السعر (ج.م)</label>
+        <input type="number" id="fPrice" class="form-input" min="0" step="0.5" required />
+
+        <label style="font-size: 0.82rem; font-weight: 700;">الأنواع / النكهات (اختياري — افصل بفاصلة ،)</label>
+        <input type="text" id="fVariants" class="form-input" placeholder="مثلاً: بارد، حار" />
+
+        <label style="font-size: 0.82rem; font-weight: 700;">صورة الصنف (يتم ضغطها تلقائياً WebP)</label>
+        <input type="file" id="fImageFile" accept="image/*" class="form-input" />
+        <input type="text" id="fImageUrl" class="form-input" placeholder="أو مسار/رابط الصورة مباشرة" />
+        <img id="fImagePreview" class="thumb" style="width: 90px; height: 90px; display: none;" />
+
+        <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 12px; margin-top: 8px;">💾 حفظ الصنف</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

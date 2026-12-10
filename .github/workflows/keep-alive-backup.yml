@@ -1,0 +1,64 @@
+name: Supabase Keep-Alive & Menu JSON Backup
+
+on:
+  schedule:
+    # يعمل يومياً الساعة 6 صباحاً بتوقيت القاهرة (04:00 UTC)
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keep-alive-and-backup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ping Supabase & Export Fallback Backup
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Supabase secrets not configured yet. Skipping."
+            exit 0
+          fi
+
+          node -e '
+            const fs = require("fs");
+            (async () => {
+              const headers = {
+                apikey: process.env.SUPABASE_ANON_KEY,
+                Authorization: `Bearer ${process.env.SUPABASE_ANON_KEY}`
+              };
+              const base = process.env.SUPABASE_URL;
+              const [cRes, iRes, sRes] = await Promise.all([
+                fetch(`${base}/rest/v1/categories?select=*&order=sort_order.asc`, { headers }),
+                fetch(`${base}/rest/v1/items?select=*&is_archived=eq.false&order=id.asc`, { headers }),
+                fetch(`${base}/rest/v1/store_settings?select=*&limit=1`, { headers })
+              ]);
+              if (!cRes.ok || !iRes.ok) throw new Error("Supabase query failed");
+              const [categories, items, settings] = await Promise.all([cRes.json(), iRes.json(), sRes.json()]);
+              const current = JSON.parse(fs.readFileSync("data/menu.json", "utf8"));
+              current.store = { ...current.store, ...(settings[0] || {}) };
+              if (categories.length) current.categories = categories;
+              if (items.length) current.items = items;
+              fs.writeFileSync("data/menu.json", JSON.stringify(current, null, 2), "utf8");
+              console.log(`Synced ${items.length} items successfully.`);
+            })();
+          '
+
+      - name: Update weekly heartbeat (prevents GitHub 60-day cron auto-disable)
+        run: |
+          DAY_OF_WEEK=$(date -u +%u)
+          if [ "$DAY_OF_WEEK" = "1" ] || [ ! -f data/heartbeat.txt ]; then
+            date -u +"%Y-%m-%dT%H:%M:%SZ" > data/heartbeat.txt
+          fi
+
+      - name: Commit updated fallback JSON or heartbeat if changed
+        run: |
+          git config user.name "Al-Amir Menu Bot"
+          git config user.email "bot@alamir-menu.local"
+          git diff --quiet data/menu.json data/heartbeat.txt || (git add data/menu.json data/heartbeat.txt && git commit -m "chore: keep-alive & menu backup" && git push)

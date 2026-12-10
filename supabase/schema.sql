@@ -174,6 +174,15 @@ create policy "Admin update store_settings"
   using (public.is_admin())
   with check (public.is_admin());
 
+-- صلاحيات الأدوار (RLS لا يزال هو الحارس الفعلي عبر is_admin())
+grant usage on schema public to anon, authenticated;
+grant select on public.categories, public.items, public.store_settings to anon, authenticated;
+grant insert on public.orders to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+grant select on public.admins, public.orders to authenticated;
+grant insert, update, delete on public.categories, public.items, public.store_settings to authenticated;
+grant execute on function public.bulk_adjust_prices(text, numeric) to authenticated;
+
 -- ============================================================================
 -- Storage Bucket للصور (menu-images) بحد أقصى 1 ميجا وصيغ صور فقط
 -- ============================================================================

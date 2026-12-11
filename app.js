@@ -132,25 +132,31 @@
     if (s.logo) document.getElementById('storeLogo').src = s.logo;
 
     const phone = s.phone || (s.phones && s.phones[0]) || '01200478606';
-    document.getElementById('phoneLink').href = `tel:${phone}`;
-    document.getElementById('phoneLink').textContent = `📞 ${phone}`;
-    document.getElementById('menuCallPill').href = `tel:${phone}`;
-    document.getElementById('menuCallPill').textContent = `📞 ${phone}`;
-    document.getElementById('heroCallBtn').href = `tel:${phone}`;
+    const fabCall = document.getElementById('fabCall');
+    if (fabCall) fabCall.href = `tel:${phone}`;
 
     const addr = s.address || (s.branches && s.branches[0] && s.branches[0].address) || '';
     if (addr) document.getElementById('storyAddress').textContent = addr;
 
     const maps = s.maps_url || (s.branches && s.branches[0] && s.branches[0].google_maps_url) || '';
     const mapsEl = document.getElementById('mapsLink');
-    if (maps) { mapsEl.href = maps; mapsEl.style.display = 'inline-flex'; } else { mapsEl.style.display = 'none'; }
+    if (mapsEl) {
+      if (maps) { mapsEl.href = maps; mapsEl.style.display = 'inline-flex'; }
+      else { mapsEl.style.display = 'none'; }
+    }
 
     const fbEl = document.getElementById('storyFbBtn');
-    if (s.facebook_url) { fbEl.href = s.facebook_url; fbEl.style.display = 'inline-flex'; } else { fbEl.style.display = 'none'; }
+    if (fbEl) {
+      if (s.facebook_url) { fbEl.href = s.facebook_url; fbEl.style.display = 'inline-flex'; }
+      else { fbEl.style.display = 'none'; }
+    }
 
     const igUrl = s.instagram_url || s.instagram || '';
     const igEl = document.getElementById('storyIgBtn');
-    if (igUrl) { igEl.href = igUrl; igEl.style.display = 'inline-flex'; } else { igEl.style.display = 'none'; }
+    if (igEl) {
+      if (igUrl) { igEl.href = igUrl; igEl.style.display = 'inline-flex'; }
+      else { igEl.style.display = 'none'; }
+    }
 
     const dt = s.price_list_date || '2026-04-01';
     document.getElementById('homeUpdateDate').textContent = `آخر تحديث للأسعار: ${dt}`;
@@ -158,10 +164,9 @@
     document.getElementById('cartDisclaimer').textContent = `* ده طلب مبدئي للتأكيد — الأسعار قابلة للتغيير (آخر تحديث: ${dt}).`;
 
     const targets = getWaTargets();
-    if (targets.length) {
-      const waHref = `https://wa.me/${formatWaDigits(targets[0].number)}`;
-      document.getElementById('waDirectLink').href = waHref;
-      document.getElementById('storyWaBtn').href = waHref;
+    const fabWa = document.getElementById('fabWa');
+    if (fabWa && targets.length) {
+      fabWa.href = `https://wa.me/${formatWaDigits(targets[0].number)}`;
     }
     const sel = document.getElementById('waTargetSelect');
     sel.innerHTML = targets.map(t => `<option value="${escapeHtml(formatWaDigits(t.number))}">${escapeHtml(t.label || t.number)}</option>`).join('');
@@ -357,6 +362,7 @@
     const totalQty = state.cart.reduce((s, c) => s + c.qty, 0);
     const totalPrice = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
     document.getElementById('cartBar').classList.toggle('has-items', totalQty > 0);
+    document.body.classList.toggle('has-cart', totalQty > 0);
     document.getElementById('cartCountText').textContent = `${totalQty} صنف في السلة`;
     document.getElementById('cartTotalText').textContent = `الإجمالي ${totalPrice} ج.م`;
     document.getElementById('openCartBtn').textContent = `عرض السلة · ${totalQty}`;
@@ -421,19 +427,8 @@
   }
 
   function initEvents() {
-    const saved = localStorage.getItem(THEME_KEY) || 'light';
-    document.documentElement.setAttribute('data-theme', saved);
-    document.getElementById('themeBtn').textContent = saved === 'dark' ? '☀️' : '🌙';
-    document.getElementById('themeBtn').addEventListener('click', () => {
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem(THEME_KEY, next);
-      document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
-    });
-
     document.getElementById('brandHomeBtn').addEventListener('click', openHomeScreen);
     document.getElementById('backHomeBtn').addEventListener('click', openHomeScreen);
-    document.getElementById('enterMenuBtn').addEventListener('click', () => openMenuScreen('all'));
     document.getElementById('viewAllCatsBtn').addEventListener('click', () => openMenuScreen('all'));
 
     document.getElementById('homeCatsGrid').addEventListener('click', e => {

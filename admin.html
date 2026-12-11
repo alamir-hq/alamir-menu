@@ -295,6 +295,14 @@
             <input type="file" id="sLogoFile" accept="image/*" class="form-input" />
             <input type="text" id="sLogoUrl" class="form-input" placeholder="assets/images/fb/logo.jpg" />
           </div>
+          <div class="field-group" style="grid-column: 1 / -1; background: var(--gold-soft); padding: 12px; border-radius: 12px; border: 1px solid rgba(242,183,5,0.45);">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:var(--text); font-size:0.9rem;">
+              <input type="checkbox" id="sShowBestsellers" style="width:18px; height:18px; accent-color:var(--primary);" checked />
+              <span>🔥 إظهار قسم "الأكثر مبيعاً / عروض الأمير" في الصفحة الرئيسية</span>
+            </label>
+            <input type="text" id="sBestsellersTitle" class="form-input" style="margin-top:8px;" placeholder="عنوان القسم (مثلاً: 🔥 الأكثر مبيعاً وعروض الأمير)" />
+            <span style="font-size:0.76rem; color:var(--text-muted); margin-top:4px;">لاختيار الأصناف المعروضة في القسم، اضغط على نجمة ⭐ جنب أي صنف في تاب "الأصناف والأسعار".</span>
+          </div>
         </div>
 
         <hr style="border: none; border-top: 1px dashed var(--border); margin: 18px 0;" />
@@ -385,7 +393,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="config.js?v=20261210"></script>
-  <script src="admin.js?v=20261210"></script>
+  <script src="config.js?v=20261211d"></script>
+  <script src="admin.js?v=20261211d"></script>
 </body>
 </html>

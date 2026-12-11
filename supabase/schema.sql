@@ -40,6 +40,7 @@ create table if not exists public.items (
   variants jsonb not null default '[]'::jsonb,
   image text default '',
   available boolean not null default true,
+  is_featured boolean not null default false,
   is_archived boolean not null default false,
   updated_at timestamptz not null default now()
 );
@@ -91,6 +92,8 @@ create table if not exists public.store_settings (
   instagram_url text default 'https://www.instagram.com/alamirtrade2',
   logo text default 'assets/images/fb/logo.jpg',
   whatsapp_numbers jsonb not null default '[{"label":"واتساب الطلبات 1 (01200478606)","number":"201200478606"},{"label":"واتساب الطلبات 2 (01272826200)","number":"201272826200"}]'::jsonb,
+  show_bestsellers boolean not null default true,
+  bestsellers_title text not null default '🔥 الأكثر مبيعاً وعروض الأمير',
   price_list_date text not null default '2026-04-01',
   updated_at timestamptz not null default now()
 );

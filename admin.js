@@ -195,6 +195,7 @@
         </td>
         <td>
           <div style="display:flex;gap:6px;">
+            <button class="btn btn-outline" style="padding:5px 9px;${item.is_featured ? 'background:#FFF8E1;border-color:#F2B705;' : 'opacity:0.65;'}" data-feat-id="${escapeHtml(item.id)}" title="إظهار في الأكثر مبيعاً">${item.is_featured ? '⭐' : '☆'}</button>
             <button class="btn btn-outline" style="padding:5px 10px;" data-edit-id="${escapeHtml(item.id)}">✏️ تعديل</button>
             <button class="btn btn-outline" style="padding:5px 10px;color:var(--danger);" data-archive-id="${escapeHtml(item.id)}" title="إخفاء الصنف">🗑️</button>
           </div>
@@ -228,6 +229,16 @@
         await saveItemToBackend({ id: item.id, available: item.available }, false);
         renderTable();
         showToast(item.available ? 'تم تفعيل الصنف (متاح)' : 'تم تحويل الصنف إلى (خلصان)');
+      });
+    });
+
+    tbody.querySelectorAll('[data-feat-id]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const item = state.menu.items.find(i => i.id === btn.dataset.featId);
+        item.is_featured = !item.is_featured;
+        await saveItemToBackend({ id: item.id, is_featured: item.is_featured }, false);
+        renderTable();
+        showToast(item.is_featured ? `⭐ تمت إضافة "${item.name}" للأكثر مبيعاً` : `تمت إزالة "${item.name}" من الأكثر مبيعاً`);
       });
     });
 
@@ -373,6 +384,8 @@
     document.getElementById('sIgUrl').value = s.instagram_url || s.instagram || '';
     document.getElementById('sLogoUrl').value = s.logo || '';
     document.getElementById('sLogoFile').value = '';
+    document.getElementById('sShowBestsellers').checked = s.show_bestsellers !== false;
+    document.getElementById('sBestsellersTitle').value = s.bestsellers_title || '🔥 الأكثر مبيعاً وعروض الأمير';
 
     const rawWa = Array.isArray(s.whatsapp_numbers) && s.whatsapp_numbers.length
       ? s.whatsapp_numbers
@@ -571,7 +584,9 @@
         facebook_url: document.getElementById('sFbUrl').value.trim(),
         instagram_url: document.getElementById('sIgUrl').value.trim(),
         logo: logoUrl,
-        whatsapp_numbers: cleanedWa
+        whatsapp_numbers: cleanedWa,
+        show_bestsellers: document.getElementById('sShowBestsellers').checked,
+        bestsellers_title: document.getElementById('sBestsellersTitle').value.trim() || '🔥 الأكثر مبيعاً وعروض الأمير'
       };
 
       if (isSupabaseEnabled()) {

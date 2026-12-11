@@ -38,18 +38,33 @@
     };
   }
 
+  function handleAuthExpiry(res) {
+    if (res && res.status === 401) {
+      sessionStorage.removeItem(SESSION_KEY);
+      showToast('انتهت جلسة الدخول — برجاء تسجيل الدخول مرة أخرى');
+      setTimeout(() => location.reload(), 1200);
+      throw new Error('session_expired');
+    }
+  }
+
   async function compressImageToWebP(file) {
-    const img = await createImageBitmap(file);
-    const maxW = 400;
-    const scale = Math.min(1, maxW / img.width);
-    const w = Math.round(img.width * scale);
-    const h = Math.round(img.height * scale);
-    const canvas = document.createElement('canvas');
-    canvas.width = w;
-    canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(img, 0, 0, w, h);
-    return await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.78));
+    try {
+      const img = await createImageBitmap(file);
+      const maxW = 400;
+      const scale = Math.min(1, maxW / img.width);
+      const w = Math.round(img.width * scale);
+      const h = Math.round(img.height * scale);
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.78));
+      if (!blob) throw new Error('webp_encode_failed');
+      return blob;
+    } catch {
+      throw new Error('صيغة الصورة غير مدعومة (استخدم JPG أو PNG أو WebP)');
+    }
   }
 
   async function uploadImage(file, prefix) {
@@ -80,10 +95,12 @@
     if (isSupabaseEnabled()) {
       const [catRes, itemRes, setRes, ordRes] = await Promise.all([
         fetch(`${CFG.SUPABASE_URL}/rest/v1/categories?select=*&order=sort_order.asc`, { headers: sbHeaders() }),
-        fetch(`${CFG.SUPABASE_URL}/rest/v1/items?select=*&is_archived=eq.false&order=id.asc`, { headers: sbHeaders() }),
+        fetch(`${CFG.SUPABASE_URL}/rest/v1/items?select=*&order=id.asc`, { headers: sbHeaders() }),
         fetch(`${CFG.SUPABASE_URL}/rest/v1/store_settings?select=*&limit=1`, { headers: sbHeaders() }),
         fetch(`${CFG.SUPABASE_URL}/rest/v1/orders?select=*&order=created_at.desc&limit=50`, { headers: sbHeaders() })
       ]);
+      handleAuthExpiry(ordRes);
+      handleAuthExpiry(itemRes);
       const [categories, items, settings, orders] = await Promise.all([
         catRes.json(),
         itemRes.json(),
@@ -129,7 +146,8 @@
         headers: sbHeaders({ Prefer: 'return=representation' }),
         body: JSON.stringify(item)
       });
-      if (!res.ok) throw new Error('Save failed');
+      handleAuthExpiry(res);
+      if (!res.ok) throw new Error('فشل الحفظ في السيرفر');
       const today = new Date().toISOString().slice(0, 10);
       await fetch(`${CFG.SUPABASE_URL}/rest/v1/store_settings?id=eq.1`, {
         method: 'PATCH',
@@ -149,6 +167,7 @@
 
     catFilter.innerHTML = `<option value="all">كل الأقسام (${state.menu.items.filter(i => !i.is_archived).length})</option>` +
       state.menu.categories.map(c => `<option value="${escapeHtml(c.id)}">${c.icon || ''} ${escapeHtml(c.name)}</option>`).join('');
+    catFilter.value = state.catFilter;
 
     fCategory.innerHTML = state.menu.categories
       .map(c => `<option value="${escapeHtml(c.id)}">${c.icon || ''} ${escapeHtml(c.name)}</option>`)
@@ -206,39 +225,54 @@
     tbody.querySelectorAll('[data-save-price]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const id = btn.dataset.savePrice;
-        const input = tbody.querySelector(`[data-price-id="${id}"]`);
+        const input = tbody.querySelector(`[data-price-id="${CSS.escape(id)}"]`);
         const newPrice = Number(input.value);
         if (Number.isNaN(newPrice) || newPrice < 0) return;
         const item = state.menu.items.find(i => i.id === id);
-        item.price = newPrice;
-        await saveItemToBackend({ id, price: newPrice }, false);
-        showToast(`تم تحديث سعر ${item.name} إلى ${newPrice} ج.م`);
+        try {
+          await saveItemToBackend({ id, price: newPrice }, false);
+          item.price = newPrice;
+          showToast(`تم تحديث سعر ${item.name} إلى ${newPrice} ج.م`);
+        } catch (err) {
+          input.value = item.price;
+          showToast(err.message || 'فشل تحديث السعر');
+        }
       });
     });
 
     tbody.querySelectorAll('.price-input').forEach(inp => {
       inp.addEventListener('keydown', e => {
-        if (e.key === 'Enter') tbody.querySelector(`[data-save-price="${inp.dataset.priceId}"]`)?.click();
+        if (e.key === 'Enter') tbody.querySelector(`[data-save-price="${CSS.escape(inp.dataset.priceId)}"]`)?.click();
       });
     });
 
     tbody.querySelectorAll('[data-toggle-id]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const item = state.menu.items.find(i => i.id === btn.dataset.toggleId);
-        item.available = item.available === false ? true : false;
-        await saveItemToBackend({ id: item.id, available: item.available }, false);
-        renderTable();
-        showToast(item.available ? 'تم تفعيل الصنف (متاح)' : 'تم تحويل الصنف إلى (خلصان)');
+        const nextVal = item.available === false ? true : false;
+        try {
+          await saveItemToBackend({ id: item.id, available: nextVal }, false);
+          item.available = nextVal;
+          renderTable();
+          showToast(item.available ? 'تم تفعيل الصنف (متاح)' : 'تم تحويل الصنف إلى (خلصان)');
+        } catch (err) {
+          showToast(err.message || 'فشل تغيير الحالة');
+        }
       });
     });
 
     tbody.querySelectorAll('[data-feat-id]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const item = state.menu.items.find(i => i.id === btn.dataset.featId);
-        item.is_featured = !item.is_featured;
-        await saveItemToBackend({ id: item.id, is_featured: item.is_featured }, false);
-        renderTable();
-        showToast(item.is_featured ? `⭐ تمت إضافة "${item.name}" للأكثر مبيعاً` : `تمت إزالة "${item.name}" من الأكثر مبيعاً`);
+        const nextVal = !item.is_featured;
+        try {
+          await saveItemToBackend({ id: item.id, is_featured: nextVal }, false);
+          item.is_featured = nextVal;
+          renderTable();
+          showToast(item.is_featured ? `⭐ تمت إضافة "${item.name}" للأكثر مبيعاً` : `تمت إزالة "${item.name}" من الأكثر مبيعاً`);
+        } catch (err) {
+          showToast(err.message || 'فشل التحديث');
+        }
       });
     });
 
@@ -249,11 +283,50 @@
     tbody.querySelectorAll('[data-archive-id]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const item = state.menu.items.find(i => i.id === btn.dataset.archiveId);
-        if (!confirm(`هل تريد إخفاء "${item.name}" من المنيو؟`)) return;
-        item.is_archived = true;
-        await saveItemToBackend({ id: item.id, is_archived: true }, false);
-        renderTable();
-        showToast('تم إخفاء الصنف');
+        if (!confirm(`هل تريد أرشفة وإخفاء "${item.name}" من المنيو؟`)) return;
+        try {
+          await saveItemToBackend({ id: item.id, is_archived: true }, false);
+          item.is_archived = true;
+          renderTable();
+          renderArchivedTable();
+          showToast('تم إخفاء الصنف (يمكنك استعادته من تاب المؤرشفة)');
+        } catch (err) {
+          showToast(err.message || 'فشل الإخفاء');
+        }
+      });
+    });
+  }
+
+  function renderArchivedTable() {
+    const tbody = document.getElementById('archivedTableBody');
+    if (!tbody) return;
+    const archived = state.menu.items.filter(i => i.is_archived);
+    if (!archived.length) {
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:30px;color:var(--text-muted);">لا توجد أصناف مؤرشفة</td></tr>';
+      return;
+    }
+    tbody.innerHTML = archived.map(item => `
+      <tr>
+        <td>${item.image ? `<img class="thumb" src="${escapeHtml(item.image)}" alt="" />` : '📦'}</td>
+        <td><strong>${escapeHtml(item.name)}</strong><div style="font-size:0.76rem;color:var(--text-muted);">${escapeHtml(item.id)} • ${escapeHtml(item.brand)}</div></td>
+        <td>${Number(item.price)} ج.م</td>
+        <td><button class="btn btn-success" style="padding:5px 12px;" data-restore-id="${escapeHtml(item.id)}">↺ استعادة</button></td>
+      </tr>
+    `).join('');
+
+    tbody.querySelectorAll('[data-restore-id]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const item = state.menu.items.find(i => i.id === btn.dataset.restoreId);
+        try {
+          await saveItemToBackend({ id: item.id, is_archived: false }, false);
+          item.is_archived = false;
+          populateSelects();
+          renderTable();
+          renderArchivedTable();
+          showToast(`تمت استعادة "${item.name}" للمنيو!`);
+        } catch (err) {
+          showToast(err.message || 'فشل الاستعادة');
+        }
       });
     });
   }
@@ -306,8 +379,8 @@
     tbody.querySelectorAll('[data-del-cat]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const id = btn.dataset.delCat;
-        const used = state.menu.items.some(i => !i.is_archived && i.category_id === id);
-        if (used) return showToast('لا يمكن حذف قسم فيه أصناف — انقل أو أخفي الأصناف الأول');
+        const used = state.menu.items.some(i => i.category_id === id);
+        if (used) return showToast('لا يمكن حذف قسم مرتبط بأصناف (بما فيها المؤرشفة) — انقل الأصناف أولاً');
         if (!confirm('حذف هذا القسم؟')) return;
 
         if (isSupabaseEnabled()) {
@@ -470,9 +543,13 @@
     });
     document.getElementById('closeAdminQrBtn').addEventListener('click', () => overlay.classList.remove('open'));
     overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
-    document.getElementById('adminCopyLinkBtn').addEventListener('click', () => {
-      navigator.clipboard?.writeText(`${window.location.origin}/`);
-      showToast('تم نسخ رابط المنيو!');
+    document.getElementById('adminCopyLinkBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(`${window.location.origin}/`);
+        showToast('تم نسخ رابط المنيو!');
+      } catch {
+        showToast('انسخ الرابط يدوياً من المتصفح');
+      }
     });
   }
 
@@ -492,6 +569,7 @@
     await loadData();
     populateSelects();
     renderTable();
+    renderArchivedTable();
     renderCategoriesTab();
     populateSettingsForm();
     renderOrders();
@@ -511,6 +589,7 @@
 
     const tabMap = {
       items: 'tabItems',
+      archived: 'tabArchived',
       categories: 'tabCategories',
       settings: 'tabSettings',
       orders: 'tabOrders'
@@ -610,42 +689,56 @@
       e.preventDefault();
       const existingId = document.getElementById('editItemId').value;
       const isNew = !existingId;
-      const id = existingId || `P${String(state.menu.items.length + 1).padStart(3, '0')}`;
+      let id = existingId;
+      if (isNew) {
+        const maxNum = state.menu.items.reduce((mx, i) => {
+          const m = /^P(\d+)$/.exec(i.id || '');
+          return m ? Math.max(mx, Number(m[1])) : mx;
+        }, 0);
+        id = `P${String(maxNum + 1).padStart(3, '0')}`;
+      }
+      const existingItem = !isNew ? state.menu.items.find(i => i.id === id) : null;
       const fileInput = document.getElementById('fImageFile');
       let imageUrl = document.getElementById('fImageUrl').value.trim();
 
-      if (fileInput.files && fileInput.files[0]) {
-        showToast('جاري ضغط ورفع الصورة WebP...');
-        imageUrl = await uploadImage(fileInput.files[0], id);
+      try {
+        if (fileInput.files && fileInput.files[0]) {
+          showToast('جاري ضغط ورفع الصورة WebP...');
+          imageUrl = await uploadImage(fileInput.files[0], id);
+        }
+
+        const variantsRaw = document.getElementById('fVariants').value.trim();
+        const variants = variantsRaw ? variantsRaw.split(/[,،]/).map(s => s.trim()).filter(Boolean) : [];
+
+        const payload = {
+          id,
+          name: document.getElementById('fName').value.trim(),
+          category_id: document.getElementById('fCategory').value,
+          brand: document.getElementById('fBrand').value.trim(),
+          price: Number(document.getElementById('fPrice').value),
+          variants,
+          image: imageUrl,
+          available: existingItem ? existingItem.available !== false : true,
+          is_featured: existingItem ? Boolean(existingItem.is_featured) : false,
+          is_archived: false
+        };
+
+        await saveItemToBackend(payload, isNew);
+
+        if (isNew) {
+          state.menu.items.unshift(payload);
+        } else {
+          const idx = state.menu.items.findIndex(i => i.id === id);
+          if (idx !== -1) state.menu.items[idx] = { ...state.menu.items[idx], ...payload };
+        }
+
+        document.getElementById('itemModal').classList.remove('open');
+        populateSelects();
+        renderTable();
+        showToast(isNew ? 'تمت إضافة الصنف بنجاح!' : 'تم حفظ التعديلات بنجاح!');
+      } catch (err) {
+        showToast(err.message || 'حدث خطأ أثناء الحفظ');
       }
-
-      const variantsRaw = document.getElementById('fVariants').value.trim();
-      const variants = variantsRaw ? variantsRaw.split(/[,،]/).map(s => s.trim()).filter(Boolean) : [];
-
-      const payload = {
-        id,
-        name: document.getElementById('fName').value.trim(),
-        category_id: document.getElementById('fCategory').value,
-        brand: document.getElementById('fBrand').value.trim(),
-        price: Number(document.getElementById('fPrice').value),
-        variants,
-        image: imageUrl,
-        available: true,
-        is_archived: false
-      };
-
-      if (isNew) {
-        state.menu.items.unshift(payload);
-      } else {
-        const idx = state.menu.items.findIndex(i => i.id === id);
-        if (idx !== -1) state.menu.items[idx] = { ...state.menu.items[idx], ...payload };
-      }
-
-      await saveItemToBackend(payload, isNew);
-      document.getElementById('itemModal').classList.remove('open');
-      populateSelects();
-      renderTable();
-      showToast(isNew ? 'تمت إضافة الصنف بنجاح!' : 'تم حفظ التعديلات بنجاح!');
     });
 
     document.getElementById('applyBulkBtn').addEventListener('click', async () => {

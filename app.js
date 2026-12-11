@@ -1,16 +1,17 @@
 (() => {
   const CFG = window.ALAMIR_CONFIG || {};
   const CART_KEY = 'alamir_cart_v1';
+  const LAST_ORDER_KEY = 'alamir_last_order_v1';
+  const CUSTOMER_KEY = 'alamir_customer_v1';
   const LOCAL_ORDERS_KEY = 'alamir_local_orders_v1';
-  const THEME_KEY = 'alamir_theme_v1';
   const BATCH_SIZE = 24;
 
   const CAT_HERO_IMG = {
     sauces: 'assets/images/fb/good_france_sauces.jpg',
-    frozen: 'assets/images/wa/franks_strips.jpg',
+    frozen: 'assets/images/fb/cordon_bleu.jpg',
     cheese_potato: 'assets/images/wa/mozzarella_stretchy.jpg',
     bakery: 'assets/images/wa/kaiser_sesame.jpg',
-    chocolate_sweets: 'assets/images/wa/rotus_spread_350.jpg',
+    chocolate_sweets: 'assets/images/fb/choco_sweets_1.jpg',
     ice_cream: 'assets/images/wa/icecream_vanilla.jpg',
     spices_misc: 'assets/images/wa/weals_seven_spices.jpg'
   };
@@ -24,13 +25,21 @@
     screen: 'home',
     activeCat: 'all',
     activeBrand: 'all',
+    availOnly: false,
     search: '',
     selectedVariants: {},
-    cart: loadCart()
+    cart: loadJson(CART_KEY, []),
+    fromCacheOnly: false
   };
 
   let catIconMap = {};
 
+  function loadJson(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; }
+  }
+  function saveJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }
   function normalizeAr(s) {
     return (s || '').toString().toLowerCase()
       .replace(/[\u064B-\u065F\u0670]/g, '')
@@ -39,18 +48,13 @@
   function escapeHtml(s) {
     return (s || '').toString().replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
   }
-  function loadCart() {
-    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; }
-  }
-  function saveCart() {
-    localStorage.setItem(CART_KEY, JSON.stringify(state.cart));
-  }
   function showToast(msg) {
     const t = document.getElementById('toast');
+    if (!t) return;
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(t._tm);
-    t._tm = setTimeout(() => t.classList.remove('show'), 2000);
+    t._tm = setTimeout(() => t.classList.remove('show'), 2100);
   }
   function formatWaDigits(num) {
     let d = (num || '').toString().replace(/\D/g, '');
@@ -85,7 +89,7 @@
     }
     if (changed) {
       state.cart = nextCart;
-      saveCart();
+      saveJson(CART_KEY, state.cart);
       updateCartUI();
       showToast('تم تحديث أسعار وتوافر الأصناف في سلتك');
     }
@@ -99,10 +103,11 @@
     state.items = data.items || [];
     reconcileCartWithMenu();
     renderAll();
+    applyRouteFromHash();
 
     if (isSupabaseEnabled()) {
       const ctrl = new AbortController();
-      const tm = setTimeout(() => ctrl.abort(), 3000);
+      const tm = setTimeout(() => ctrl.abort(), 3500);
       const headers = { apikey: CFG.SUPABASE_ANON_KEY, Authorization: `Bearer ${CFG.SUPABASE_ANON_KEY}` };
       try {
         const [cRes, iRes, sRes] = await Promise.all([
@@ -115,10 +120,16 @@
           if (sets && sets[0]) state.store = { ...state.store, ...sets[0] };
           if (cats.length) state.categories = cats;
           if (items.length) state.items = items;
+          state.fromCacheOnly = false;
           reconcileCartWithMenu();
           renderAll();
         }
-      } catch {} finally { clearTimeout(tm); }
+      } catch {
+        state.fromCacheOnly = true;
+        applyStoreInfo();
+      } finally {
+        clearTimeout(tm);
+      }
     }
   }
 
@@ -159,18 +170,97 @@
     }
 
     const dt = s.price_list_date || '2026-04-01';
-    document.getElementById('homeUpdateDate').textContent = `آخر تحديث للأسعار: ${dt}`;
-    document.getElementById('menuUpdateDate').textContent = `آخر تحديث للأسعار: ${dt}`;
+    const cacheTag = state.fromCacheOnly ? ' (نسخة محفوظة)' : '';
+    document.getElementById('homeUpdateDate').textContent = `آخر تحديث للأسعار: ${dt}${cacheTag}`;
+    document.getElementById('menuUpdateDate').textContent = `آخر تحديث للأسعار: ${dt}${cacheTag}`;
     document.getElementById('cartDisclaimer').textContent = `* ده طلب مبدئي للتأكيد — الأسعار قابلة للتغيير (آخر تحديث: ${dt}).`;
 
     const targets = getWaTargets();
     const fabWa = document.getElementById('fabWa');
-    if (fabWa && targets.length) {
-      fabWa.href = `https://wa.me/${formatWaDigits(targets[0].number)}`;
-    }
+    if (fabWa && targets.length) fabWa.href = `https://wa.me/${formatWaDigits(targets[0].number)}`;
+
     const sel = document.getElementById('waTargetSelect');
     sel.innerHTML = targets.map(t => `<option value="${escapeHtml(formatWaDigits(t.number))}">${escapeHtml(t.label || t.number)}</option>`).join('');
     sel.style.display = targets.length > 1 ? 'block' : 'none';
+
+    const lastOrder = loadJson(LAST_ORDER_KEY, null);
+    const reorderBtn = document.getElementById('reorderBtn');
+    if (reorderBtn) {
+      reorderBtn.style.display = (lastOrder && Array.isArray(lastOrder) && lastOrder.length) ? 'inline-flex' : 'none';
+    }
+  }
+
+  function getSelectedVariant(item) {
+    if (!item.variants || !item.variants.length) return '';
+    return state.selectedVariants[item.id] || item.variants[0];
+  }
+  function getQtyInCart(itemId, variant) {
+    const found = state.cart.find(c => c.id === itemId && (c.variant || '') === (variant || ''));
+    return found ? found.qty : 0;
+  }
+
+  function buildItemCard(item, showStar = false) {
+    const icon = catIconMap[item.category_id] || '📦';
+    const variant = getSelectedVariant(item);
+    const qty = getQtyInCart(item.id, variant);
+    const sold = item.available === false;
+
+    const media = item.image
+      ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" data-fb-icon="${escapeHtml(icon)}" data-fb-brand="${escapeHtml(item.brand)}" loading="lazy" decoding="async" />`
+      : `<div class="item-placeholder"><span class="ph-ico">${icon}</span><span class="ph-brand">${escapeHtml(item.brand)}</span></div>`;
+
+    const variantSel = (item.variants && item.variants.length)
+      ? `<select class="variant-select" data-vsel="${escapeHtml(item.id)}">${item.variants.map(v => `<option value="${escapeHtml(v)}" ${v === variant ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('')}</select>`
+      : '';
+
+    let actionHtml;
+    if (sold) {
+      actionHtml = `<button class="add" disabled>×</button>`;
+    } else if (qty > 0) {
+      actionHtml = `
+        <div class="card-stepper">
+          <button data-act="inc" data-item="${escapeHtml(item.id)}" aria-label="زيادة">+</button>
+          <span>${qty}</span>
+          <button data-act="dec" data-item="${escapeHtml(item.id)}" aria-label="تقليل">−</button>
+        </div>`;
+    } else {
+      actionHtml = `<button class="add" data-act="inc" data-item="${escapeHtml(item.id)}" aria-label="أضف للسلة">＋</button>`;
+    }
+
+    return `
+      <article class="item ${sold ? 'sold-out' : ''}" data-card="${escapeHtml(item.id)}">
+        <div class="item-photo-wrap">
+          ${media}
+          <span class="badge">${escapeHtml(item.brand)}</span>
+          ${showStar ? '<span class="feat-badge">⭐ مميز</span>' : ''}
+          ${sold ? '<span class="badge sold">خلصان</span>' : ''}
+        </div>
+        <div class="itemtop">
+          <h4>${escapeHtml(item.name)}</h4>
+        </div>
+        <div class="itembottom">
+          ${variantSel}
+          <span class="price">${item.price} ج</span>
+          ${actionHtml}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderBestsellers() {
+    const sec = document.getElementById('bestsellersSec');
+    const rail = document.getElementById('bestsellersRail');
+    const heading = document.getElementById('bestsellersHeading');
+    const show = state.store.show_bestsellers !== false;
+    const featured = state.items.filter(i => !i.is_archived && i.available !== false && i.is_featured);
+
+    if (!show || !featured.length) {
+      sec.style.display = 'none';
+      return;
+    }
+    sec.style.display = 'block';
+    heading.textContent = state.store.bestsellers_title || '🔥 الأكثر مبيعاً وعروض الأمير';
+    rail.innerHTML = featured.map(i => buildItemCard(i, true)).join('');
   }
 
   function renderHomeCats() {
@@ -195,24 +285,73 @@
     }).join('');
   }
 
-  function openMenuScreen(catId = 'all') {
+  // Hash Routing (Fixes Mobile Browser Back Button & Enables Deep Links like #cat=sauces)
+  function pushHash(hashStr) {
+    if (window.location.hash !== hashStr) {
+      history.pushState(null, '', hashStr || window.location.pathname + window.location.search);
+    }
+  }
+
+  function openMenuScreen(catId = 'all', presetSearch = '', updateHistory = true) {
     state.screen = 'menu';
     state.activeCat = catId;
     state.activeBrand = 'all';
+    if (presetSearch) {
+      state.search = presetSearch;
+      document.getElementById('searchInput').value = presetSearch;
+      document.getElementById('clearSearch').classList.add('visible');
+    } else {
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearch').classList.remove('visible');
+    }
+    document.getElementById('cartOverlay').classList.remove('show');
     document.getElementById('homeScreen').style.display = 'none';
     document.getElementById('menuScreen').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (updateHistory) pushHash(`#cat=${encodeURIComponent(catId)}`);
+    window.scrollTo(0, 0);
     renderSidebar();
     renderBanner();
     renderBrands();
     renderFoodGrid();
   }
 
-  function openHomeScreen() {
+  function openHomeScreen(updateHistory = true) {
     state.screen = 'home';
+    document.getElementById('cartOverlay').classList.remove('show');
     document.getElementById('menuScreen').style.display = 'none';
     document.getElementById('homeScreen').style.display = 'block';
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.getElementById('homeSearchInput').value = '';
+    if (updateHistory) pushHash('');
+    window.scrollTo(0, 0);
+    renderBestsellers();
+  }
+
+  function openCartDrawer(updateHistory = true) {
+    document.getElementById('cartOverlay').classList.add('show');
+    if (updateHistory) pushHash('#cart');
+  }
+
+  function closeCartDrawer(updateHistory = true) {
+    document.getElementById('cartOverlay').classList.remove('show');
+    if (updateHistory && window.location.hash === '#cart') {
+      history.back();
+    }
+  }
+
+  function applyRouteFromHash() {
+    const h = window.location.hash || '';
+    if (h === '#cart') {
+      openCartDrawer(false);
+      return;
+    }
+    document.getElementById('cartOverlay').classList.remove('show');
+    if (h.startsWith('#cat=')) {
+      const catId = decodeURIComponent(h.slice(5)) || 'all';
+      openMenuScreen(catId, '', false);
+    } else {
+      openHomeScreen(false);
+    }
   }
 
   function renderSidebar() {
@@ -220,7 +359,7 @@
     const allBtn = `
       <button class="side-link ${state.activeCat === 'all' ? 'active' : ''}" data-side-cat="all">
         <span class="side-thumb">📋</span>
-        <span>كل الأصناف</span>
+        <span>الكل</span>
       </button>`;
     const catBtns = state.categories.map(c => {
       const img = CAT_HERO_IMG[c.id] || state.items.find(i => i.category_id === c.id && i.image)?.image || '';
@@ -240,6 +379,12 @@
     const titleEl = document.getElementById('catBannerTitle');
     const subEl = document.getElementById('catBannerSub');
     const imgEl = document.getElementById('catBannerImg');
+    if (state.search.trim()) {
+      titleEl.textContent = `نتائج البحث: "${state.search.trim()}"`;
+      subEl.textContent = `عرض ${state.filtered.length} صنف مطابق في كل الأقسام`;
+      imgEl.src = 'assets/images/fb/cover.jpg';
+      return;
+    }
     if (state.activeCat === 'all') {
       titleEl.textContent = 'كل أصناف المنيو';
       subEl.textContent = `${state.items.filter(i => !i.is_archived).length} صنف — اختار وضيف للسلة`;
@@ -255,6 +400,10 @@
 
   function renderBrands() {
     const wrap = document.getElementById('brandPills');
+    if (state.search.trim()) {
+      wrap.style.display = 'none';
+      return;
+    }
     const rel = state.items.filter(i => !i.is_archived && (state.activeCat === 'all' || i.category_id === state.activeCat));
     const brands = [...new Set(rel.map(i => i.brand).filter(Boolean))];
     if (brands.length <= 1) {
@@ -272,6 +421,7 @@
     const q = normalizeAr(state.search);
     return state.items.filter(i => {
       if (i.is_archived) return false;
+      if (state.availOnly && i.available === false) return false;
       if (!q) {
         if (state.activeCat !== 'all' && i.category_id !== state.activeCat) return false;
         if (state.activeBrand !== 'all' && i.brand !== state.activeBrand) return false;
@@ -283,72 +433,29 @@
     });
   }
 
-  function getSelectedVariant(item) {
-    if (!item.variants || !item.variants.length) return '';
-    return state.selectedVariants[item.id] || item.variants[0];
-  }
-  function getQtyInCart(itemId, variant) {
-    const found = state.cart.find(c => c.id === itemId && (c.variant || '') === (variant || ''));
-    return found ? found.qty : 0;
-  }
-
-  function buildItemCard(item) {
-    const icon = catIconMap[item.category_id] || '📦';
-    const variant = getSelectedVariant(item);
-    const qty = getQtyInCart(item.id, variant);
-    const sold = item.available === false;
-
-    const media = item.image
-      ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async" onerror="this.outerHTML='<div class=\\'item-placeholder\\'><span class=\\'ph-ico\\'>${icon}</span><span class=\\'ph-brand\\'>${escapeHtml(item.brand)}</span></div>'" />`
-      : `<div class="item-placeholder"><span class="ph-ico">${icon}</span><span class="ph-brand">${escapeHtml(item.brand)}</span></div>`;
-
-    const variantSel = (item.variants && item.variants.length)
-      ? `<select class="variant-select" data-vsel="${escapeHtml(item.id)}">${item.variants.map(v => `<option value="${escapeHtml(v)}" ${v === variant ? 'selected' : ''}>${escapeHtml(v)}</option>`).join('')}</select>`
-      : '';
-
-    const addBtn = sold
-      ? `<button class="add" disabled>×</button>`
-      : `<button class="add ${qty > 0 ? 'in-cart' : ''}" data-add="${escapeHtml(item.id)}" aria-label="أضف للسلة">${qty > 0 ? `${qty} ＋` : '＋'}</button>`;
-
-    return `
-      <article class="item ${sold ? 'sold-out' : ''}" data-card="${escapeHtml(item.id)}">
-        <div class="item-photo-wrap">
-          ${media}
-          <span class="badge">${escapeHtml(item.brand)}</span>
-          ${sold ? '<span class="badge sold">خلصان</span>' : ''}
-        </div>
-        <div class="itemtop">
-          <h4>${escapeHtml(item.name)}</h4>
-        </div>
-        <div class="itembottom">
-          ${variantSel}
-          <span class="price">${item.price} ج</span>
-          ${addBtn}
-        </div>
-      </article>
-    `;
-  }
-
-  function updateCard(itemId) {
-    const el = document.querySelector(`[data-card="${CSS.escape(itemId)}"]`);
+  function updateCards(itemId) {
     const item = state.items.find(i => i.id === itemId);
-    if (!el || !item) return;
-    const tmp = document.createElement('div');
-    tmp.innerHTML = buildItemCard(item).trim();
-    el.replaceWith(tmp.firstElementChild);
+    if (!item) return;
+    document.querySelectorAll(`[data-card="${CSS.escape(itemId)}"]`).forEach(el => {
+      const isFeatRail = Boolean(el.closest('#bestsellersRail'));
+      const tmp = document.createElement('div');
+      tmp.innerHTML = buildItemCard(item, isFeatRail).trim();
+      el.replaceWith(tmp.firstElementChild);
+    });
   }
 
   function appendBatch() {
     const grid = document.getElementById('foodGrid');
     const chunk = state.filtered.slice(state.rendered, state.rendered + BATCH_SIZE);
     if (!chunk.length) return;
-    grid.insertAdjacentHTML('beforeend', chunk.map(buildItemCard).join(''));
+    grid.insertAdjacentHTML('beforeend', chunk.map(i => buildItemCard(i, false)).join(''));
     state.rendered += chunk.length;
   }
 
   function renderFoodGrid() {
     state.filtered = getFiltered();
     state.rendered = 0;
+    renderBanner();
     const grid = document.getElementById('foodGrid');
     if (!state.filtered.length) {
       grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">مفيش أصناف مطابقة للبحث</div>';
@@ -356,6 +463,20 @@
     }
     grid.innerHTML = '';
     appendBatch();
+  }
+
+  function modifyCart(item, variant, delta) {
+    const idx = state.cart.findIndex(c => c.id === item.id && (c.variant || '') === (variant || ''));
+    if (idx === -1 && delta > 0) {
+      state.cart.push({ id: item.id, name: item.name, brand: item.brand, price: Number(item.price), variant: variant || '', qty: delta });
+      showToast(`اتضاف للسلة: ${item.name}`);
+    } else if (idx !== -1) {
+      state.cart[idx].qty = Math.min(99, state.cart[idx].qty + delta);
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+    }
+    saveJson(CART_KEY, state.cart);
+    updateCartUI();
+    updateCards(item.id);
   }
 
   function updateCartUI() {
@@ -407,19 +528,35 @@
         });
       } catch {}
     }
-    try {
-      const orders = JSON.parse(localStorage.getItem(LOCAL_ORDERS_KEY)) || [];
-      orders.unshift({ ...payload, created_at: new Date().toISOString() });
-      localStorage.setItem(LOCAL_ORDERS_KEY, JSON.stringify(orders.slice(0, 50)));
-    } catch {}
+    const orders = loadJson(LOCAL_ORDERS_KEY, []);
+    orders.unshift({ ...payload, created_at: new Date().toISOString() });
+    saveJson(LOCAL_ORDERS_KEY, orders.slice(0, 50));
+  }
+
+  function handleCardInteraction(container) {
+    container.addEventListener('change', e => {
+      const sel = e.target.closest('[data-vsel]');
+      if (sel) {
+        state.selectedVariants[sel.dataset.vsel] = sel.value;
+        updateCards(sel.dataset.vsel);
+      }
+    });
+    container.addEventListener('click', e => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const item = state.items.find(i => i.id === btn.dataset.item);
+      if (!item) return;
+      const variant = getSelectedVariant(item);
+      modifyCart(item, variant, btn.dataset.act === 'inc' ? 1 : -1);
+    });
   }
 
   function renderAll() {
     applyStoreInfo();
     renderHomeCats();
+    renderBestsellers();
     if (state.screen === 'menu') {
       renderSidebar();
-      renderBanner();
       renderBrands();
       renderFoodGrid();
     }
@@ -427,22 +564,81 @@
   }
 
   function initEvents() {
-    document.getElementById('brandHomeBtn').addEventListener('click', openHomeScreen);
-    document.getElementById('backHomeBtn').addEventListener('click', openHomeScreen);
-    document.getElementById('viewAllCatsBtn').addEventListener('click', () => openMenuScreen('all'));
+    // Safe DOM-based image error fallback (zero inline HTML quoting risk!)
+    document.addEventListener('error', e => {
+      const img = e.target;
+      if (img && img.tagName === 'IMG' && img.dataset.fbBrand) {
+        const ph = document.createElement('div');
+        ph.className = 'item-placeholder';
+        const ico = document.createElement('span');
+        ico.className = 'ph-ico';
+        ico.textContent = img.dataset.fbIcon || '📦';
+        const br = document.createElement('span');
+        br.className = 'ph-brand';
+        br.textContent = img.dataset.fbBrand;
+        ph.append(ico, br);
+        img.replaceWith(ph);
+      }
+    }, true);
+
+    // Restore saved customer name/notes
+    const savedCust = loadJson(CUSTOMER_KEY, {});
+    if (savedCust.name) document.getElementById('customerName').value = savedCust.name;
+    if (savedCust.notes) document.getElementById('customerNotes').value = savedCust.notes;
+
+    window.addEventListener('popstate', applyRouteFromHash);
+
+    document.getElementById('brandHomeBtn').addEventListener('click', () => openHomeScreen(true));
+    document.getElementById('backHomeBtn').addEventListener('click', () => openHomeScreen(true));
+    document.getElementById('viewAllCatsBtn').addEventListener('click', () => openMenuScreen('all', '', true));
+
+    // Reorder Last Order button
+    document.getElementById('reorderBtn').addEventListener('click', () => {
+      const last = loadJson(LAST_ORDER_KEY, []);
+      if (!last.length) return;
+      state.cart = last.map(c => ({ ...c }));
+      reconcileCartWithMenu();
+      saveJson(CART_KEY, state.cart);
+      updateCartUI();
+      openCartDrawer(true);
+      showToast('تم تحميل آخر طلب لك بالأسعار الحالية!');
+    });
+
+    // Home Search jumps directly to catalog search
+    const homeSearch = document.getElementById('homeSearchInput');
+    let hTm = null;
+    homeSearch.addEventListener('input', () => {
+      const val = homeSearch.value.trim();
+      clearTimeout(hTm);
+      if (val.length >= 2) {
+        hTm = setTimeout(() => {
+          openMenuScreen('all', val, true);
+          document.getElementById('searchInput').focus();
+        }, 220);
+      }
+    });
+    homeSearch.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && homeSearch.value.trim()) {
+        openMenuScreen('all', homeSearch.value.trim(), true);
+      }
+    });
 
     document.getElementById('homeCatsGrid').addEventListener('click', e => {
       const btn = e.target.closest('[data-open-cat]');
-      if (btn) openMenuScreen(btn.dataset.openCat);
+      if (btn) openMenuScreen(btn.dataset.openCat, '', true);
     });
 
+    // Clicking a category in sidebar clears active search so customer is never trapped!
     document.getElementById('sideList').addEventListener('click', e => {
       const btn = e.target.closest('[data-side-cat]');
       if (!btn) return;
       state.activeCat = btn.dataset.sideCat;
       state.activeBrand = 'all';
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearch').classList.remove('visible');
+      pushHash(`#cat=${encodeURIComponent(state.activeCat)}`);
       renderSidebar();
-      renderBanner();
       renderBrands();
       renderFoodGrid();
     });
@@ -455,43 +651,31 @@
       renderFoodGrid();
     });
 
+    document.getElementById('availOnlyBtn').addEventListener('click', e => {
+      state.availOnly = !state.availOnly;
+      e.currentTarget.classList.toggle('active', state.availOnly);
+      renderFoodGrid();
+    });
+
     const sInp = document.getElementById('searchInput');
     const sClr = document.getElementById('clearSearch');
     let tm = null;
     sInp.addEventListener('input', () => {
       sClr.classList.toggle('visible', Boolean(sInp.value));
       clearTimeout(tm);
-      tm = setTimeout(() => { state.search = sInp.value; renderFoodGrid(); }, 120);
+      tm = setTimeout(() => {
+        state.search = sInp.value;
+        renderBrands();
+        renderFoodGrid();
+      }, 120);
     });
     sClr.addEventListener('click', () => {
-      state.search = ''; sInp.value = ''; sClr.classList.remove('visible'); renderFoodGrid();
+      state.search = ''; sInp.value = ''; sClr.classList.remove('visible');
+      renderBrands(); renderFoodGrid();
     });
 
-    const grid = document.getElementById('foodGrid');
-    grid.addEventListener('change', e => {
-      const sel = e.target.closest('[data-vsel]');
-      if (sel) {
-        state.selectedVariants[sel.dataset.vsel] = sel.value;
-        updateCard(sel.dataset.vsel);
-      }
-    });
-    grid.addEventListener('click', e => {
-      const btn = e.target.closest('[data-add]');
-      if (!btn) return;
-      const item = state.items.find(i => i.id === btn.dataset.add);
-      if (!item) return;
-      const variant = getSelectedVariant(item);
-      const idx = state.cart.findIndex(c => c.id === item.id && (c.variant || '') === (variant || ''));
-      if (idx === -1) {
-        state.cart.push({ id: item.id, name: item.name, brand: item.brand, price: Number(item.price), variant, qty: 1 });
-      } else {
-        state.cart[idx].qty = Math.min(99, state.cart[idx].qty + 1);
-      }
-      saveCart();
-      updateCartUI();
-      updateCard(item.id);
-      showToast(`اتضاف للسلة: ${item.name}`);
-    });
+    handleCardInteraction(document.getElementById('foodGrid'));
+    handleCardInteraction(document.getElementById('bestsellersRail'));
 
     const sentinel = document.getElementById('loadMoreSentinel');
     if (sentinel && 'IntersectionObserver' in window) {
@@ -501,12 +685,12 @@
     }
 
     const overlay = document.getElementById('cartOverlay');
-    document.getElementById('openCartBtn').addEventListener('click', () => overlay.classList.add('show'));
-    document.getElementById('closeCartBtn').addEventListener('click', () => overlay.classList.remove('show'));
-    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('show'); });
+    document.getElementById('openCartBtn').addEventListener('click', () => openCartDrawer(true));
+    document.getElementById('closeCartBtn').addEventListener('click', () => closeCartDrawer(true));
+    overlay.addEventListener('click', e => { if (e.target === overlay) closeCartDrawer(true); });
     document.getElementById('clearCartBtn').addEventListener('click', () => {
       const ids = state.cart.map(c => c.id);
-      state.cart = []; saveCart(); updateCartUI(); ids.forEach(updateCard);
+      state.cart = []; saveJson(CART_KEY, []); updateCartUI(); ids.forEach(updateCards);
     });
     document.getElementById('cartLines').addEventListener('click', e => {
       const qBtn = e.target.closest('[data-cidx]');
@@ -515,7 +699,7 @@
         const id = state.cart[idx].id;
         state.cart[idx].qty = Math.min(99, state.cart[idx].qty + Number(qBtn.dataset.delta));
         if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
-        saveCart(); updateCartUI(); updateCard(id);
+        saveJson(CART_KEY, state.cart); updateCartUI(); updateCards(id);
         return;
       }
       const dBtn = e.target.closest('[data-cdel]');
@@ -523,7 +707,7 @@
         const idx = Number(dBtn.dataset.cdel);
         const id = state.cart[idx].id;
         state.cart.splice(idx, 1);
-        saveCart(); updateCartUI(); updateCard(id);
+        saveJson(CART_KEY, state.cart); updateCartUI(); updateCards(id);
       }
     });
 
@@ -536,6 +720,10 @@
       const total = state.cart.reduce((s, c) => s + c.price * c.qty, 0);
       const dt = state.store.price_list_date || '2026-04-01';
       const src = new URLSearchParams(window.location.search).get('src') || 'web';
+
+      // Save customer info & last order for 1-click reorder next time
+      saveJson(CUSTOMER_KEY, { name, notes });
+      saveJson(LAST_ORDER_KEY, state.cart);
 
       const lines = [
         `🛒 *طلب مبدئي — ${state.store.name || 'الأمير للتجارة والتوزيع'}*`,

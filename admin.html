@@ -191,6 +191,7 @@
   <main id="adminMain" class="container" style="display: none;">
     <div class="admin-tabs">
       <button class="cat-chip active" data-tab="items">📦 الأصناف والأسعار</button>
+      <button class="cat-chip" data-tab="archived">🗄️ المؤرشفة</button>
       <button class="cat-chip" data-tab="categories">🗂️ الأقسام</button>
       <button class="cat-chip" data-tab="settings">⚙️ إعدادات المحل والواتساب</button>
       <button class="cat-chip" data-tab="orders">🧾 سجل الطلبات</button>
@@ -226,6 +227,23 @@
             </tr>
           </thead>
           <tbody id="itemsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 1b: Archived Items (Restore) -->
+    <section id="tabArchived" style="display: none;">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الصورة</th>
+              <th>الصنف والشركة</th>
+              <th>السعر</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="archivedTableBody"></tbody>
         </table>
       </div>
     </section>
@@ -393,7 +411,7 @@
 
   <div id="toast" class="toast"></div>
 
-  <script src="config.js?v=20261211d"></script>
-  <script src="admin.js?v=20261211d"></script>
+  <script src="config.js?v=20261211e"></script>
+  <script src="admin.js?v=20261211e"></script>
 </body>
 </html>

@@ -15,116 +15,161 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261210" />
+  <link rel="stylesheet" href="preview.css?v=20261211b" />
 </head>
 <body>
-  <!-- Header / Hero -->
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="hero-top">
-        <div class="brand-wrap">
-          <img id="storeLogo" class="brand-logo" src="assets/images/fb/logo.jpg" alt="الأمير للتجارة والتوزيع" onerror="this.style.display='none'" />
-          <div>
-            <h1 id="storeName" class="brand-title">الأمير للتجارة والتوزيع</h1>
-            <p id="storeBio" class="brand-sub">مستلزمات المطاعم — صوصات، مجمدات، أجبان، مخبوزات — جملة وقطاعي</p>
-          </div>
-        </div>
-        <div class="hero-actions">
-          <button id="themeBtn" class="icon-btn" title="تغيير المظهر" aria-label="تغيير المظهر">🌙</button>
+  <div class="topline"></div>
+
+  <header class="site-header">
+    <div class="head">
+      <div class="brand" id="brandHomeBtn">
+        <img id="storeLogo" class="logo-mark" src="assets/images/fb/logo.jpg" alt="الأمير للتجارة والتوزيع" />
+        <div>
+          <h1 id="storeName">الأمير للتجارة والتوزيع</h1>
+          <p id="storeTagline">مستلزمات المطاعم — جملة وقطاعي</p>
         </div>
       </div>
-
-      <div class="store-meta" id="storeMeta">
-        <a id="mapsLink" class="meta-pill" href="https://maps.app.goo.gl/GYQ4i8Jr8ha39gHcA" target="_blank" rel="noopener">📍 حدائق الأهرام – البوابة الأولى</a>
-        <a id="phoneLink" class="meta-pill" href="tel:01200478606">📞 01200478606</a>
-        <a id="waDirectLink" class="meta-pill gold" href="https://wa.me/201200478606" target="_blank" rel="noopener">💬 واتساب مباشر</a>
-        <a id="fbLink" class="meta-pill" href="https://www.facebook.com/profile.php?id=100063768893614" target="_blank" rel="noopener">📘 فيسبوك</a>
-        <a id="igLink" class="meta-pill" href="https://www.instagram.com/alamirtrade2" target="_blank" rel="noopener">📸 إنستجرام</a>
+      <div class="head-actions">
+        <button id="themeBtn" class="theme-btn" title="تغيير المظهر" aria-label="تغيير المظهر">🌙</button>
+        <a id="mapsLink" class="contact-pill" href="https://maps.app.goo.gl/GYQ4i8Jr8ha39gHcA" target="_blank" rel="noopener">📍 الموقع</a>
+        <a id="phoneLink" class="contact-pill" href="tel:01200478606">📞 01200478606</a>
+        <a id="waDirectLink" class="contact-pill wa" href="https://wa.me/201200478606" target="_blank" rel="noopener">💬 واتساب</a>
       </div>
     </div>
   </header>
 
-  <!-- Sticky Search & Filters -->
-  <section class="sticky-bar">
-    <div class="sticky-inner">
-      <div class="search-row">
-        <div class="search-box">
-          <span class="search-icon">🔍</span>
-          <input type="search" id="searchInput" placeholder="ابحث بالصنف أو الشركة (مثلاً: فرانكس، إيلو، شيدر، برجر...)" autocomplete="off" />
-          <button id="clearSearch" class="clear-search" aria-label="مسح البحث">✕</button>
+  <main class="site-main">
+    <!-- SCREEN 1: HOME / LANDING -->
+    <section id="homeScreen">
+      <div class="hero">
+        <img class="hero-bg" src="assets/images/fb/cover.jpg" alt="الأمير للتجارة والتوزيع" />
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <div class="hero-eyebrow">الأمير للتجارة والتوزيع • حدائق الأهرام</div>
+          <h2>كل مستلزمات مطعمك وبيتك في مكان واحد</h2>
+          <p id="heroBio">صوصات، مجمدات، أجبان، بطاطس، مخبوزات، آيس كريم، وتوابل — بأفضل أسعار الجملة والقطاعي.</p>
+          <div class="hero-actions">
+            <button id="enterMenuBtn" class="primary-cta">تصفح المنيو الآن ←</button>
+            <a id="heroCallBtn" class="secondary-cta" href="tel:01200478606">📞 اتصل بنا</a>
+          </div>
+        </div>
+        <div class="hero-stamp">
+          <span>جملة</span>
+          <span>وقطاعي</span>
         </div>
       </div>
-      <div id="categoriesBar" class="categories-scroll" role="tablist"></div>
-      <div id="brandsBar" class="brands-scroll" style="display: none;"></div>
-    </div>
-  </section>
 
-  <!-- Products Grid -->
-  <main class="container">
-    <div class="results-bar">
-      <span id="resultsCount">جاري تحميل المنيو...</span>
-      <span id="lastUpdateBadge" class="update-badge">آخر تحديث للأسعار: 2026-04-01</span>
-    </div>
+      <div class="home-intro">
+        <div>
+          <div class="eyebrow">تصفح حسب القسم</div>
+          <h2>أقسام المنيو</h2>
+        </div>
+        <button id="viewAllCatsBtn" class="view-all-link">عرض كل الأصناف ←</button>
+      </div>
 
-    <div id="productsGrid" class="products-grid"></div>
-    <div id="loadMoreSentinel" style="height: 1px;"></div>
-    <div id="emptyState" class="empty-state" style="display: none;">
-      <div style="font-size: 2.5rem; margin-bottom: 8px;">🔎</div>
-      <h3>مفيش أصناف مطابقة للبحث ده</h3>
-      <p>جرب تكتب كلمة تانية أو اختار قسم "الكل".</p>
-    </div>
+      <div id="homeCatsGrid" class="home-cats"></div>
+
+      <div class="home-story">
+        <div class="story-media">
+          <img src="assets/images/fb/good_france_sauces.jpg" alt="منتجات الأمير" loading="lazy" decoding="async" />
+        </div>
+        <div class="story-copy">
+          <h3>جودة مضمونة وسرعة في التجهيز</h3>
+          <p id="storyAddress">عمارة 322 منطقة (أ) تقاطع آخر شارع الثروة المعدنية مع شارع الضغط – البوابة الأولى – حدائق الأهرام – الجيزة.</p>
+          <div class="story-btns">
+            <a id="storyWaBtn" class="contact-pill wa" href="https://wa.me/201200478606" target="_blank" rel="noopener">💬 تواصل واتساب</a>
+            <a id="storyFbBtn" class="contact-pill" href="https://www.facebook.com/profile.php?id=100063768893614" target="_blank" rel="noopener">📘 فيسبوك</a>
+            <a id="storyIgBtn" class="contact-pill" href="https://www.instagram.com/alamirtrade2" target="_blank" rel="noopener">📸 إنستجرام</a>
+          </div>
+        </div>
+      </div>
+
+      <footer class="site-footer">
+        <span id="footerCopy">© الأمير للتجارة والتوزيع — حدائق الأهرام</span>
+        <span id="homeUpdateDate">آخر تحديث للأسعار: 2026-04-01</span>
+      </footer>
+    </section>
+
+    <!-- SCREEN 2: MENU / CATALOG -->
+    <section id="menuScreen" style="display: none;">
+      <div class="menu-top">
+        <button id="backHomeBtn" class="back-btn">→ كل الأقسام</button>
+        <div class="searchbox">
+          <span class="s-ico">🔍</span>
+          <input type="search" id="searchInput" placeholder="ابحث بالصنف أو الشركة (فرانكس، إيلو، شيدر، برجر...)" autocomplete="off" />
+          <button id="clearSearch" class="s-clear" aria-label="مسح">✕</button>
+        </div>
+        <a id="menuCallPill" class="contact-pill menu-call" href="tel:01200478606">📞 01200478606</a>
+      </div>
+
+      <div class="menu-layout">
+        <aside class="category-sidebar">
+          <div class="sidebar-title">أقسام المنيو</div>
+          <div id="sideList" class="side-list"></div>
+        </aside>
+
+        <div class="category-content">
+          <div id="catBanner" class="category-banner">
+            <img id="catBannerImg" src="assets/images/fb/cover.jpg" alt="" />
+            <div class="category-banner-shade"></div>
+            <div class="category-banner-copy">
+              <h2 id="catBannerTitle">كل الأصناف</h2>
+              <p id="catBannerSub">اختار أصنافك وضيفها للسلة — الطلب مباشرة على واتساب</p>
+            </div>
+          </div>
+
+          <div id="brandPills" class="brand-pills" style="display: none;"></div>
+          <div id="foodGrid" class="food-grid"></div>
+          <div id="loadMoreSentinel" style="height: 1px;"></div>
+
+          <div class="notice">
+            <span>* الأسعار قابلة للتغيير حسب تحديثات السوق.</span>
+            <span id="menuUpdateDate">آخر تحديث للأسعار: 2026-04-01</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer-info">
-    <p id="footerAddress">عمارة 322 منطقة (أ) تقاطع آخر شارع الثروة المعدنية مع شارع الضغط – البوابة الأولى – حدائق الأهرام – الجيزة</p>
-    <p style="margin-top: 6px;">الأسعار قابلة للتغيير حسب تحديثات السوق — الأمير للتجارة والتوزيع</p>
-  </footer>
-
-  <!-- Floating Cart Bar -->
-  <div id="cartBar" class="cart-bar" role="button" tabindex="0">
-    <div class="cart-bar-left">
-      <span id="cartCountBadge" class="cart-count-badge">0</span>
-      <div>
-        <div style="font-weight: 800; font-size: 0.95rem;">عرض السلة والطلب</div>
-        <div style="font-size: 0.76rem; opacity: 0.9;">اضغط لإرسال الطلب على واتساب</div>
+  <!-- Sticky Bottom Cart Bar -->
+  <div id="cartBar" class="cartbar">
+    <div class="cartbar-inner">
+      <div class="cartsummary">
+        <small id="cartCountText">0 صنف في السلة</small>
+        <strong id="cartTotalText">الإجمالي 0 ج.م</strong>
       </div>
+      <button id="openCartBtn" class="open-cart">عرض السلة · 0</button>
     </div>
-    <div id="cartTotalBar" style="font-size: 1.05rem; font-weight: 900;">0 ج.م</div>
   </div>
 
-  <!-- Cart Drawer -->
+  <!-- Cart Bottom Sheet -->
   <div id="cartOverlay" class="overlay">
-    <div class="drawer" role="dialog" aria-modal="true" aria-label="سلة المشتريات">
-      <div class="drawer-header">
-        <h2>🛒 سلة الطلبات</h2>
+    <div class="panel" role="dialog" aria-modal="true" aria-label="سلة الطلب">
+      <div class="panelhead">
+        <h2>🛒 سلة الطلب</h2>
         <div style="display: flex; gap: 8px; align-items: center;">
-          <button id="clearCartBtn" class="close-btn" title="تفريغ السلة" style="width: auto; padding: 0 10px; font-size: 0.78rem; color: var(--danger);">تفريغ</button>
-          <button id="closeCartBtn" class="close-btn" aria-label="إغلاق">✕</button>
+          <button id="clearCartBtn" class="contact-pill" style="padding: 6px 10px; color: #dc2626;">مسح السلة</button>
+          <button id="closeCartBtn" class="theme-btn" style="border-radius: 50%;" aria-label="إغلاق">✕</button>
         </div>
       </div>
-      <div id="cartItemsList" class="drawer-body"></div>
-      <div class="drawer-footer">
-        <div class="form-grid">
-          <select id="waTargetSelect" class="form-input"></select>
-          <input type="text" id="customerName" class="form-input" placeholder="الاسم (اختياري)" />
-          <input type="text" id="customerNotes" class="form-input" placeholder="ملاحظات أو عنوان التوصيل (اختياري)" />
+      <div id="cartLines" class="panelbody"></div>
+      <div class="panelfoot">
+        <select id="waTargetSelect" class="f-input"></select>
+        <input type="text" id="customerName" class="f-input" placeholder="الاسم (اختياري)" />
+        <input type="text" id="customerNotes" class="f-input" placeholder="ملاحظات أو عنوان التوصيل (اختياري)" />
+        <div style="display: flex; justify-content: space-between; font-weight: 900; font-size: 16px;">
+          <span>الإجمالي التقديري</span>
+          <span id="drawerTotal" style="color: var(--brand);">0 ج.م</span>
         </div>
-        <div class="total-row">
-          <span>الإجمالي التقديري:</span>
-          <span id="cartTotalDrawer" style="color: var(--primary);">0 ج.م</span>
-        </div>
-        <p id="cartDisclaimer" class="disclaimer-note">* ده طلب مبدئي للتأكيد — الأسعار قابلة للتغيير (آخر تحديث: 2026-04-01).</p>
-        <button id="sendWhatsappBtn" class="whatsapp-btn">
-          <span>💬 إرسال الطلب عبر واتساب</span>
-        </button>
+        <p id="cartDisclaimer" style="font-size: 11.5px; color: var(--muted);">* ده طلب مبدئي للتأكيد — الأسعار قابلة للتغيير.</p>
+        <button id="sendWaBtn" class="send-wa">💬 كمّل الطلب على واتساب</button>
       </div>
     </div>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast">اتضاف للسلة</div>
 
-  <script src="config.js?v=20261210"></script>
-  <script src="app.js?v=20261210"></script>
+  <script src="config.js?v=20261211b"></script>
+  <script src="app.js?v=20261211b"></script>
 </body>
 </html>

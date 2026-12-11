@@ -152,8 +152,8 @@ button, input, select, textarea { font-family: inherit; }
 .primary-cta:hover { background: var(--brand-dark); }
 .hero-stamp {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  bottom: 16px;
+  left: 16px;
   z-index: 2;
   width: 68px;
   height: 68px;
@@ -998,7 +998,7 @@ body.has-cart .fab-stack { bottom: 82px; }
   .site-main { padding: 12px 12px 100px; }
   .hero { min-height: 200px; border-radius: 18px; }
   .hero-copy { padding: 20px 16px; }
-  .hero-stamp { width: 60px; height: 60px; font-size: 9.5px; top: 10px; left: 10px; }
+  .hero-stamp { width: 58px; height: 58px; font-size: 9.5px; bottom: 14px; left: 14px; top: auto; }
   .home-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .home-cat { height: 144px; border-radius: 14px; }
   .home-story { grid-template-columns: 1fr; }

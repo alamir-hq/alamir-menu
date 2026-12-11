@@ -81,7 +81,8 @@
         },
         body: webpBlob
       });
-      if (!res.ok) throw new Error('Image upload failed');
+      handleAuthExpiry(res);
+      if (!res.ok) throw new Error('فشل رفع الصورة');
       return `${CFG.SUPABASE_URL}/storage/v1/object/public/${CFG.STORAGE_BUCKET}/${path}`;
     }
     return await new Promise(resolve => {
@@ -358,21 +359,24 @@
         if (!name) return showToast('اكتب اسم القسم');
 
         const cat = state.menu.categories.find(c => c.id === id);
-        cat.icon = icon; cat.name = name; cat.sort_order = sort_order;
-
-        if (isSupabaseEnabled()) {
-          const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/categories?id=eq.${encodeURIComponent(id)}`, {
-            method: 'PATCH',
-            headers: sbHeaders(),
-            body: JSON.stringify({ icon, name, sort_order })
-          });
-          if (!res.ok) return showToast('فشل حفظ القسم');
-        } else {
-          persistLocal();
+        try {
+          if (isSupabaseEnabled()) {
+            const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/categories?id=eq.${encodeURIComponent(id)}`, {
+              method: 'PATCH',
+              headers: sbHeaders(),
+              body: JSON.stringify({ icon, name, sort_order })
+            });
+            handleAuthExpiry(res);
+            if (!res.ok) throw new Error('فشل حفظ القسم');
+          }
+          cat.icon = icon; cat.name = name; cat.sort_order = sort_order;
+          if (!isSupabaseEnabled()) persistLocal();
+          populateSelects();
+          renderTable();
+          showToast('تم حفظ القسم بنجاح');
+        } catch (err) {
+          showToast(err.message || 'فشل حفظ القسم');
         }
-        populateSelects();
-        renderTable();
-        showToast('تم حفظ القسم بنجاح');
       });
     });
 
@@ -383,18 +387,23 @@
         if (used) return showToast('لا يمكن حذف قسم مرتبط بأصناف (بما فيها المؤرشفة) — انقل الأصناف أولاً');
         if (!confirm('حذف هذا القسم؟')) return;
 
-        if (isSupabaseEnabled()) {
-          const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/categories?id=eq.${encodeURIComponent(id)}`, {
-            method: 'DELETE',
-            headers: sbHeaders()
-          });
-          if (!res.ok) return showToast('فشل حذف القسم');
+        try {
+          if (isSupabaseEnabled()) {
+            const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/categories?id=eq.${encodeURIComponent(id)}`, {
+              method: 'DELETE',
+              headers: sbHeaders()
+            });
+            handleAuthExpiry(res);
+            if (!res.ok) throw new Error('فشل حذف القسم');
+          }
+          state.menu.categories = state.menu.categories.filter(c => c.id !== id);
+          if (!isSupabaseEnabled()) persistLocal();
+          populateSelects();
+          renderCategoriesTab();
+          showToast('تم حذف القسم');
+        } catch (err) {
+          showToast(err.message || 'فشل حذف القسم');
         }
-        state.menu.categories = state.menu.categories.filter(c => c.id !== id);
-        if (!isSupabaseEnabled()) persistLocal();
-        populateSelects();
-        renderCategoriesTab();
-        showToast('تم حذف القسم');
       });
     });
   }
@@ -614,21 +623,26 @@
       const sort_order = state.menu.categories.length + 1;
       const newCat = { id, name, icon, sort_order };
 
-      if (isSupabaseEnabled()) {
-        const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/categories`, {
-          method: 'POST',
-          headers: sbHeaders(),
-          body: JSON.stringify(newCat)
-        });
-        if (!res.ok) return showToast('فشل إضافة القسم');
+      try {
+        if (isSupabaseEnabled()) {
+          const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/categories`, {
+            method: 'POST',
+            headers: sbHeaders(),
+            body: JSON.stringify(newCat)
+          });
+          handleAuthExpiry(res);
+          if (!res.ok) throw new Error('فشل إضافة القسم');
+        }
+        state.menu.categories.push(newCat);
+        if (!isSupabaseEnabled()) persistLocal();
+        document.getElementById('newCatName').value = '';
+        document.getElementById('newCatIcon').value = '';
+        populateSelects();
+        renderCategoriesTab();
+        showToast('تمت إضافة القسم بنجاح');
+      } catch (err) {
+        showToast(err.message || 'فشل إضافة القسم');
       }
-      state.menu.categories.push(newCat);
-      if (!isSupabaseEnabled()) persistLocal();
-      document.getElementById('newCatName').value = '';
-      document.getElementById('newCatIcon').value = '';
-      populateSelects();
-      renderCategoriesTab();
-      showToast('تمت إضافة القسم بنجاح');
     });
 
     // Add WhatsApp number row
@@ -640,46 +654,51 @@
     // Save Store & WhatsApp settings
     document.getElementById('settingsForm').addEventListener('submit', async e => {
       e.preventDefault();
-      let logoUrl = document.getElementById('sLogoUrl').value.trim();
-      const logoFile = document.getElementById('sLogoFile');
-      if (logoFile.files && logoFile.files[0]) {
-        showToast('جاري ضغط ورفع اللوجو...');
-        logoUrl = await uploadImage(logoFile.files[0], 'store_logo');
+      try {
+        let logoUrl = document.getElementById('sLogoUrl').value.trim();
+        const logoFile = document.getElementById('sLogoFile');
+        if (logoFile.files && logoFile.files[0]) {
+          showToast('جاري ضغط ورفع اللوجو...');
+          logoUrl = await uploadImage(logoFile.files[0], 'store_logo');
+        }
+
+        const cleanedWa = state.waNumbers
+          .map(w => ({ label: (w.label || '').trim(), number: (w.number || '').trim() }))
+          .filter(w => w.number);
+
+        if (!cleanedWa.length) return showToast('لازم يكون فيه رقم واتساب واحد على الأقل');
+
+        const payload = {
+          name: document.getElementById('sName').value.trim(),
+          bio: document.getElementById('sBio').value.trim(),
+          phone: document.getElementById('sPhone').value.trim(),
+          price_list_date: document.getElementById('sPriceDate').value.trim() || new Date().toISOString().slice(0, 10),
+          address: document.getElementById('sAddress').value.trim(),
+          maps_url: document.getElementById('sMapsUrl').value.trim(),
+          facebook_url: document.getElementById('sFbUrl').value.trim(),
+          instagram_url: document.getElementById('sIgUrl').value.trim(),
+          logo: logoUrl,
+          whatsapp_numbers: cleanedWa,
+          show_bestsellers: document.getElementById('sShowBestsellers').checked,
+          bestsellers_title: document.getElementById('sBestsellersTitle').value.trim() || '🔥 الأكثر مبيعاً وعروض الأمير'
+        };
+
+        if (isSupabaseEnabled()) {
+          const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/store_settings?id=eq.1`, {
+            method: 'PATCH',
+            headers: sbHeaders(),
+            body: JSON.stringify(payload)
+          });
+          handleAuthExpiry(res);
+          if (!res.ok) throw new Error('فشل حفظ الإعدادات — تأكد من تسجيل الدخول كأدمن');
+        }
+        state.menu.store = { ...state.menu.store, ...payload };
+        if (!isSupabaseEnabled()) persistLocal();
+        document.getElementById('sLogoUrl').value = logoUrl;
+        showToast('✅ تم حفظ إعدادات المحل وأرقام الواتساب بنجاح!');
+      } catch (err) {
+        showToast(err.message || 'حدث خطأ أثناء حفظ الإعدادات');
       }
-
-      const cleanedWa = state.waNumbers
-        .map(w => ({ label: (w.label || '').trim(), number: (w.number || '').trim() }))
-        .filter(w => w.number);
-
-      if (!cleanedWa.length) return showToast('لازم يكون فيه رقم واتساب واحد على الأقل');
-
-      const payload = {
-        name: document.getElementById('sName').value.trim(),
-        bio: document.getElementById('sBio').value.trim(),
-        phone: document.getElementById('sPhone').value.trim(),
-        price_list_date: document.getElementById('sPriceDate').value.trim() || new Date().toISOString().slice(0, 10),
-        address: document.getElementById('sAddress').value.trim(),
-        maps_url: document.getElementById('sMapsUrl').value.trim(),
-        facebook_url: document.getElementById('sFbUrl').value.trim(),
-        instagram_url: document.getElementById('sIgUrl').value.trim(),
-        logo: logoUrl,
-        whatsapp_numbers: cleanedWa,
-        show_bestsellers: document.getElementById('sShowBestsellers').checked,
-        bestsellers_title: document.getElementById('sBestsellersTitle').value.trim() || '🔥 الأكثر مبيعاً وعروض الأمير'
-      };
-
-      if (isSupabaseEnabled()) {
-        const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/store_settings?id=eq.1`, {
-          method: 'PATCH',
-          headers: sbHeaders(),
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) return showToast('فشل حفظ الإعدادات — تأكد من تسجيل الدخول كأدمن');
-      }
-      state.menu.store = { ...state.menu.store, ...payload };
-      if (!isSupabaseEnabled()) persistLocal();
-      document.getElementById('sLogoUrl').value = logoUrl;
-      showToast('✅ تم حفظ إعدادات المحل وأرقام الواتساب بنجاح!');
     });
 
     document.getElementById('addItemBtn').addEventListener('click', () => openItemModal(null));
@@ -753,22 +772,27 @@
       const ok = confirm(`معاينة التعديل (${pct > 0 ? '+' : ''}${pct}%) على ${targets.length} صنف:\n\n${sample}\n\nهل تريد التأكيد؟`);
       if (!ok) return;
 
-      if (isSupabaseEnabled()) {
-        const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/bulk_adjust_prices`, {
-          method: 'POST',
-          headers: sbHeaders(),
-          body: JSON.stringify({ target_brand: brand, pct })
-        });
-        if (!res.ok) return showToast('فشل التعديل الجماعي — تأكد من صلاحية الأدمن');
-        await loadData();
-      } else {
-        for (const item of targets) {
-          item.price = Math.max(0, Math.round(item.price * (1 + pct / 100)));
+      try {
+        if (isSupabaseEnabled()) {
+          const res = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/bulk_adjust_prices`, {
+            method: 'POST',
+            headers: sbHeaders(),
+            body: JSON.stringify({ target_brand: brand, pct })
+          });
+          handleAuthExpiry(res);
+          if (!res.ok) throw new Error('فشل التعديل الجماعي — تأكد من صلاحية الأدمن');
+          await loadData();
+        } else {
+          for (const item of targets) {
+            item.price = Math.max(0, Math.round(item.price * (1 + pct / 100)));
+          }
+          persistLocal();
         }
-        persistLocal();
+        renderTable();
+        showToast(`تم تعديل أسعار ${targets.length} صنف بنسبة ${pct}%`);
+      } catch (err) {
+        showToast(err.message || 'حدث خطأ في التعديل الجماعي');
       }
-      renderTable();
-      showToast(`تم تعديل أسعار ${targets.length} صنف بنسبة ${pct}%`);
     });
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {

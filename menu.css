@@ -129,6 +129,12 @@ button, input, select, textarea { font-family: inherit; }
   max-width: 430px;
   margin-bottom: 14px;
 }
+.hero-loc-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: #F2B705;
+  margin-bottom: 6px;
+}
 .hero-actions {
   display: flex;
   align-items: center;
@@ -354,36 +360,82 @@ button, input, select, textarea { font-family: inherit; }
   font-weight: 800;
 }
 
-/* Home Story Split Card */
-.home-story {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-radius: 22px;
-  overflow: hidden;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  margin-bottom: 22px;
-}
-.story-media {
-  min-height: 210px;
-  background: #1c1715;
-}
-.story-media img {
+/* Compact 16:9 Brand Logo Banner with Social Pills Inside */
+.brand-banner {
+  position: relative;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  aspect-ratio: 16 / 9;
+  max-height: 250px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 22px;
+  background: linear-gradient(135deg, #8b0a1f 0%, #c8102e 55%, #5c0614 100%);
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
-.story-copy {
-  padding: 22px;
+.brand-banner-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 25%, rgba(242, 183, 5, 0.24), transparent 55%),
+              radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.35), transparent 55%);
+  pointer-events: none;
+}
+.brand-banner-inner {
+  position: relative;
+  z-index: 2;
+  padding: 16px 20px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   gap: 10px;
+  max-width: 520px;
 }
-.story-copy h3 { font-size: 19px; font-weight: 900; }
-.story-copy p { font-size: 13.5px; color: var(--muted); }
-.story-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.brand-banner-logo {
+  height: 58px;
+  width: auto;
+  max-width: 72%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+.brand-banner-addr {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.45;
+  max-width: 440px;
+}
+.brand-banner-btns {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 2px;
+}
+.banner-pill {
+  padding: 7px 16px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s ease;
+}
+.banner-pill:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+@media (max-width: 650px) {
+  .brand-banner { max-height: 210px; border-radius: 16px; }
+  .brand-banner-logo { height: 46px; }
+  .brand-banner-addr { font-size: 11px; }
+  .banner-pill { padding: 6px 13px; font-size: 12px; }
+}
 .contact-pill {
   padding: 8px 13px;
   border-radius: 12px;

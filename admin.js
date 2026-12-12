@@ -795,14 +795,6 @@
       }
     });
 
-    document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state.menu, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `alamir-menu-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-    });
-
     document.getElementById('resetLocalBtn').addEventListener('click', () => {
       if (!confirm('استعادة البيانات الأصلية من menu.json؟')) return;
       localStorage.removeItem(LOCAL_MENU_KEY);

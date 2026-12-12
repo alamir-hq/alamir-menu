@@ -8,7 +8,7 @@
 
   const CAT_HERO_IMG = {
     strips_crispy: 'assets/images/fb/cordon_bleu.jpg',
-    burgers: 'assets/images/fb/lunchbox_burger.jpg',
+    burgers: 'assets/images/wa/justfrozen_burger.jpg',
     frozen_meats: 'assets/images/fb/kofta_just_frozen.jpg',
     seafood: 'assets/images/fb/fish_fillet_welatain.jpg',
     fries: 'assets/images/wa/fries_crinkle.jpg',
@@ -406,13 +406,22 @@
     }
   }
 
+  function getCatOrderMap() {
+    const m = new Map();
+    state.categories.forEach((c, idx) => m.set(c.id, typeof c.sort_order === 'number' ? c.sort_order : idx));
+    return m;
+  }
+
   function renderBrands() {
     const wrap = document.getElementById('brandPills');
     if (state.search.trim()) {
       wrap.style.display = 'none';
       return;
     }
-    const rel = state.items.filter(i => !i.is_archived && (state.activeCat === 'all' || i.category_id === state.activeCat));
+    const catOrder = getCatOrderMap();
+    const rel = state.items
+      .filter(i => !i.is_archived && (state.activeCat === 'all' || i.category_id === state.activeCat))
+      .sort((a, b) => ((catOrder.get(a.category_id) ?? 999) - (catOrder.get(b.category_id) ?? 999)) || a.id.localeCompare(b.id));
     const brands = [...new Set(rel.map(i => i.brand).filter(Boolean))];
     if (brands.length <= 1) {
       wrap.style.display = 'none';
@@ -427,6 +436,7 @@
 
   function getFiltered() {
     const q = normalizeAr(state.search);
+    const catOrder = getCatOrderMap();
     return state.items.filter(i => {
       if (i.is_archived) return false;
       if (state.availOnly && i.available === false) return false;
@@ -438,7 +448,7 @@
         if (!hay.includes(q)) return false;
       }
       return true;
-    });
+    }).sort((a, b) => ((catOrder.get(a.category_id) ?? 999) - (catOrder.get(b.category_id) ?? 999)) || a.id.localeCompare(b.id));
   }
 
   function updateCards(itemId) {

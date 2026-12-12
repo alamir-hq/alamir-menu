@@ -1459,13 +1459,29 @@
       "id": "P130",
       "category_id": "fries",
       "brand": "منتجات البطاطس",
-      "name": "بطاطس ماما تشويس درجة أولى سميكة / رفيعة / كرينكل 2.5 ك",
+      "name": "بطاطس بوم فريت (سميكة) ماما تشويس درجة أولى 2.5 ك",
       "price": 145,
-      "variants": [
-        "سميكة",
-        "رفيعة",
-        "كرينكل"
-      ],
+      "variants": [],
+      "available": true,
+      "image": "assets/images/official/mama_choice_pommes_25k.webp"
+    },
+    {
+      "id": "P185",
+      "category_id": "fries",
+      "brand": "منتجات البطاطس",
+      "name": "بطاطس ألوميت (رفيعة) ماما تشويس درجة أولى 2.5 ك",
+      "price": 145,
+      "variants": [],
+      "available": true,
+      "image": "assets/images/official/mama_choice_allumettes_25k.webp"
+    },
+    {
+      "id": "P186",
+      "category_id": "fries",
+      "brand": "منتجات البطاطس",
+      "name": "بطاطس كرينكل ماما تشويس درجة أولى 2.5 ك",
+      "price": 145,
+      "variants": [],
       "available": true,
       "image": "assets/images/official/mama_choice_fries_25k.jpg"
     },

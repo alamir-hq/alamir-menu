@@ -31,43 +31,68 @@
       "background": "#FFFFFF"
     },
     "logo": "assets/images/fb/logo.jpg",
-    "cover": "assets/images/fb/cover.jpg"
+    "cover": "assets/images/fb/cover.jpg",
+    "id": 1,
+    "updated_at": "2026-12-10T14:26:47.508201+00:00",
+    "address": "عمارة 322 منطقة (أ) تقاطع آخر شارع الثروة المعدنية مع شارع الضغط - البوابة الأولى - حدائق الأهرام - الجيزة",
+    "maps_url": "https://maps.app.goo.gl/GYQ4i8Jr8ha39gHcA",
+    "phone": "01200478606",
+    "instagram_url": "https://www.instagram.com/alamirtrade2",
+    "whatsapp_numbers": [
+      {
+        "label": "واتساب الطلبات 1 (01200478606)",
+        "number": "201200478606"
+      },
+      {
+        "label": "واتساب الطلبات 2",
+        "number": "201558306566"
+      }
+    ],
+    "show_bestsellers": true,
+    "bestsellers_title": "🔥 الأكثر مبيعاً وعروض الأمير"
   },
   "categories": [
     {
       "id": "sauces",
       "name": "الصوصات والتوبينج",
-      "icon": "🧴"
+      "icon": "🧴",
+      "sort_order": 1
     },
     {
       "id": "frozen",
       "name": "المجمدات",
-      "icon": "🍗"
+      "icon": "🍗",
+      "sort_order": 2
     },
     {
       "id": "cheese_potato",
       "name": "الأجبان والبطاطس",
-      "icon": "🧀"
+      "icon": "🧀",
+      "sort_order": 3
     },
     {
       "id": "bakery",
       "name": "المخبوزات والمعجنات",
-      "icon": "🥐"
+      "icon": "🥐",
+      "sort_order": 4
     },
     {
       "id": "chocolate_sweets",
       "name": "الشيكولاتة والحلويات والبسكويت",
-      "icon": "🍫"
+      "icon": "🍫",
+      "sort_order": 5
     },
     {
       "id": "ice_cream",
       "name": "آيس كريم طبيعي (دندرمة)",
-      "icon": "🍨"
+      "icon": "🍨",
+      "sort_order": 6
     },
     {
       "id": "spices_misc",
       "name": "التوابل ومنتجات متنوعة",
-      "icon": "🌶️"
+      "icon": "🌶️",
+      "sort_order": 7
     }
   ],
   "items": [
@@ -81,8 +106,11 @@
         "بارد",
         "حار"
       ],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P002",
@@ -91,8 +119,11 @@
       "name": "مايونيز ساندويتش سكويزا 400 جم",
       "price": 45,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P003",
@@ -101,8 +132,11 @@
       "name": "مايونيز كلاسيك سكويزا 400 جم",
       "price": 55,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P004",
@@ -111,8 +145,11 @@
       "name": "مايوتشب (مايونيز + كاتشب) سكويزا 400 جم",
       "price": 52,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P005",
@@ -121,8 +158,11 @@
       "name": "باربيكيو سكويزا 400 جم",
       "price": 40,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P006",
@@ -131,8 +171,11 @@
       "name": "مستردة سكويزا 400 جم",
       "price": 41,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P007",
@@ -141,8 +184,11 @@
       "name": "كول سلو سكويزا 400 جم",
       "price": 46,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P008",
@@ -151,8 +197,11 @@
       "name": "نيويورك بيرجر صوص سكويزا 400 جم",
       "price": 52,
       "variants": [],
+      "image": "assets/images/official/gf_newyork_400.jpg",
       "available": true,
-      "image": "assets/images/official/gf_newyork_400.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P009",
@@ -161,8 +210,11 @@
       "name": "تكساس بيرجر صوص (بيج تيستي) سكويزا 400 جم",
       "price": 80,
       "variants": [],
+      "image": "assets/images/official/gf_texas_400.jpg",
       "available": true,
-      "image": "assets/images/official/gf_texas_400.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P010",
@@ -171,8 +223,11 @@
       "name": "شيدر صوص سكويزا 400 جم",
       "price": 77,
       "variants": [],
+      "image": "assets/images/official/gf_cheddar_400.jpg",
       "available": true,
-      "image": "assets/images/official/gf_cheddar_400.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P011",
@@ -181,8 +236,11 @@
       "name": "سويت شيلي سكويزا 400 جم",
       "price": 41,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P012",
@@ -191,8 +249,11 @@
       "name": "رانش سكويزا 400 جم",
       "price": 57,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P013",
@@ -201,8 +262,11 @@
       "name": "ألف جزيرة سكويزا 400 جم",
       "price": 55,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P014",
@@ -211,8 +275,11 @@
       "name": "مايونيز مدخن سكويزا 400 جم",
       "price": 46,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P015",
@@ -221,8 +288,11 @@
       "name": "تومية سكويزا 400 جم",
       "price": 52,
       "variants": [],
+      "image": "assets/images/official/gf_garlic_400.jpg",
       "available": true,
-      "image": "assets/images/official/gf_garlic_400.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P016",
@@ -231,8 +301,11 @@
       "name": "تشيزي صوص سكويزا 400 جم",
       "price": 80,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P017",
@@ -241,8 +314,11 @@
       "name": "بيج ماك سكويزا 400 جم",
       "price": 65,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P018",
@@ -251,8 +327,11 @@
       "name": "رانش بتر ميلك 400 جم",
       "price": 75,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P019",
@@ -261,8 +340,11 @@
       "name": "شيدر صوص سكويزا 200 جم",
       "price": 46,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P020",
@@ -271,8 +353,11 @@
       "name": "تكساس صوص سكويزا 200 جم",
       "price": 47,
       "variants": [],
+      "image": "assets/images/official/gf_texas_200.jpg",
       "available": true,
-      "image": "assets/images/official/gf_texas_200.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P021",
@@ -281,8 +366,11 @@
       "name": "مستردة صوص سكويزا 200 جم",
       "price": 25,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P022",
@@ -291,8 +379,11 @@
       "name": "باربيكيو صوص سكويزا 200 جم",
       "price": 23,
       "variants": [],
+      "image": "assets/images/official/gf_bbq_200.jpg",
       "available": true,
-      "image": "assets/images/official/gf_bbq_200.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P023",
@@ -301,8 +392,11 @@
       "name": "مايونيز صوص سكويزا 200 جم",
       "price": 25,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P024",
@@ -311,8 +405,11 @@
       "name": "كاتشب صوص سكويزا 200 جم",
       "price": 22,
       "variants": [],
+      "image": "assets/images/fb/good_france_sauces.jpg",
       "available": true,
-      "image": "assets/images/fb/good_france_sauces.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P025",
@@ -321,8 +418,11 @@
       "name": "كاتشب 1 ك",
       "price": 45,
       "variants": [],
+      "image": "assets/images/fb/libo_1.jpg",
       "available": true,
-      "image": "assets/images/fb/libo_1.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P026",
@@ -331,8 +431,11 @@
       "name": "باربيكيو 1 ك",
       "price": 75,
       "variants": [],
+      "image": "assets/images/fb/libo_2.jpg",
       "available": true,
-      "image": "assets/images/fb/libo_2.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P027",
@@ -341,8 +444,11 @@
       "name": "مستردة 1 ك",
       "price": 75,
       "variants": [],
+      "image": "assets/images/fb/libo_3.jpg",
       "available": true,
-      "image": "assets/images/fb/libo_3.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P028",
@@ -351,8 +457,11 @@
       "name": "هوت صوص 1 ك",
       "price": 55,
       "variants": [],
+      "image": "assets/images/fb/libo_4.jpg",
       "available": true,
-      "image": "assets/images/fb/libo_4.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P029",
@@ -361,8 +470,11 @@
       "name": "مايونيز 1 ك",
       "price": 85,
       "variants": [],
+      "image": "assets/images/fb/libo_5.jpg",
       "available": true,
-      "image": "assets/images/fb/libo_5.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P030",
@@ -371,8 +483,11 @@
       "name": "سيزار صوص 300 جم",
       "price": 45,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P031",
@@ -381,8 +496,11 @@
       "name": "ألف جزيرة صوص 300 جم",
       "price": 45,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P032",
@@ -391,8 +509,11 @@
       "name": "رانش صوص 300 جم",
       "price": 45,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P033",
@@ -401,8 +522,11 @@
       "name": "بافلو وينجز صوص 325 جم",
       "price": 50,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P034",
@@ -411,8 +535,11 @@
       "name": "صوص ريزو 300 جم",
       "price": 45,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P035",
@@ -421,8 +548,11 @@
       "name": "سويت شيلي صوص 300 جم",
       "price": 45,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P036",
@@ -431,8 +561,11 @@
       "name": "تومية 300 جم",
       "price": 30,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P037",
@@ -441,8 +574,11 @@
       "name": "كاتشب 285 جم",
       "price": 42,
       "variants": [],
+      "image": "assets/images/official/heinz_ketchup_285.jpg",
       "available": true,
-      "image": "assets/images/official/heinz_ketchup_285.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P038",
@@ -451,8 +587,11 @@
       "name": "مايونيز 285 جم",
       "price": 50,
       "variants": [],
+      "image": "assets/images/official/heinz_mayo_285.jpg",
       "available": true,
-      "image": "assets/images/official/heinz_mayo_285.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P039",
@@ -461,8 +600,11 @@
       "name": "تونة قطع دايت 185 جم",
       "price": 75,
       "variants": [],
+      "image": "assets/images/official/heinz_tuna_chunks.jpg",
       "available": true,
-      "image": "assets/images/official/heinz_tuna_chunks.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P040",
@@ -471,8 +613,11 @@
       "name": "تونة دايت 185 جم",
       "price": 70,
       "variants": [],
+      "image": "assets/images/official/heinz_tuna_diet.jpg",
       "available": true,
-      "image": "assets/images/official/heinz_tuna_diet.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P041",
@@ -481,8 +626,11 @@
       "name": "كورن بيف",
       "price": 160,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P042",
@@ -491,8 +639,11 @@
       "name": "كاتشب كاتشي 4.25 ك",
       "price": 280,
       "variants": [],
+      "image": "assets/images/official/catchy_ketchup.jpg",
       "available": true,
-      "image": "assets/images/official/catchy_ketchup.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P043",
@@ -501,8 +652,11 @@
       "name": "مايونيز جالون 3.3 ك",
       "price": 430,
       "variants": [],
+      "image": "assets/images/official/heinz_mayo_gallon.jpg",
       "available": true,
-      "image": "assets/images/official/heinz_mayo_gallon.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P044",
@@ -511,8 +665,11 @@
       "name": "كاتشب 310 جم",
       "price": 37,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P045",
@@ -521,8 +678,11 @@
       "name": "باربيكيو 310 جم",
       "price": 40,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:35:56.32532+00:00",
+      "is_featured": false
     },
     {
       "id": "P046",
@@ -531,8 +691,11 @@
       "name": "رانش 310 جم",
       "price": 50,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P047",
@@ -541,8 +704,11 @@
       "name": "تكساس 310 جم",
       "price": 50,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P048",
@@ -555,8 +721,11 @@
         "كرامل",
         "فراولة"
       ],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P049",
@@ -565,8 +734,11 @@
       "name": "فليفر 750 مل (جميع الأنواع)",
       "price": 180,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P050",
@@ -575,8 +747,11 @@
       "name": "صوص توبينج 1200 جم (جميع الأنواع ماعدا الشيكولاتة والكراميل)",
       "price": 185,
       "variants": [],
+      "image": "assets/images/official/solo_strawberry.jpg",
       "available": true,
-      "image": "assets/images/official/solo_strawberry.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P051",
@@ -588,8 +763,11 @@
         "كراميل",
         "شيكولاتة"
       ],
+      "image": "assets/images/official/solo_caramel.jpg",
       "available": true,
-      "image": "assets/images/official/solo_caramel.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P052",
@@ -603,8 +781,11 @@
         "فراولة",
         "بلو بيري"
       ],
+      "image": "assets/images/official/solo_chocolate.jpg",
       "available": true,
-      "image": "assets/images/official/solo_chocolate.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P053",
@@ -613,8 +794,11 @@
       "name": "سما كريمة 1 ك بني",
       "price": 170,
       "variants": [],
+      "image": "assets/images/fb/choco_sweets_1.jpg",
       "available": true,
-      "image": "assets/images/fb/choco_sweets_1.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P054",
@@ -623,8 +807,11 @@
       "name": "سما كريمة 1 ك أبيض",
       "price": 175,
       "variants": [],
+      "image": "assets/images/fb/choco_sweets_1.jpg",
       "available": true,
-      "image": "assets/images/fb/choco_sweets_1.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P055",
@@ -636,8 +823,11 @@
         "بني",
         "بني بلبن"
       ],
+      "image": "assets/images/fb/choco_sweets_1.jpg",
       "available": true,
-      "image": "assets/images/fb/choco_sweets_1.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P056",
@@ -646,8 +836,11 @@
       "name": "شيكولاتة خام أبيض 200 جم",
       "price": 45,
       "variants": [],
+      "image": "assets/images/fb/choco_sweets_1.jpg",
       "available": true,
-      "image": "assets/images/fb/choco_sweets_1.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P057",
@@ -656,8 +849,11 @@
       "name": "زبدة لوتس سبريد 1 ك",
       "price": 130,
       "variants": [],
+      "image": "assets/images/wa/sama_lotus_spread_1k.jpg",
       "available": true,
-      "image": "assets/images/wa/sama_lotus_spread_1k.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P058",
@@ -666,8 +862,11 @@
       "name": "زبدة لوتس سبريد 350 جم",
       "price": 55,
       "variants": [],
+      "image": "assets/images/wa/rotus_spread_350.jpg",
       "available": true,
-      "image": "assets/images/wa/rotus_spread_350.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": true
     },
     {
       "id": "P059",
@@ -676,8 +875,11 @@
       "name": "صوص لوتس 350 جم",
       "price": 60,
       "variants": [],
+      "image": "assets/images/fb/choco_sweets_1.jpg",
       "available": true,
-      "image": "assets/images/fb/choco_sweets_1.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P060",
@@ -686,8 +888,11 @@
       "name": "صوص بستاشيو 350 جم",
       "price": 155,
       "variants": [],
+      "image": "assets/images/fb/choco_sweets_1.jpg",
       "available": true,
-      "image": "assets/images/fb/choco_sweets_1.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P061",
@@ -696,8 +901,11 @@
       "name": "صويا صوص 380 جم",
       "price": 35,
       "variants": [],
+      "image": "assets/images/wa/tayebat_soya_380.jpg",
       "available": true,
-      "image": "assets/images/wa/tayebat_soya_380.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P062",
@@ -706,8 +914,11 @@
       "name": "صويا صوص 1 لتر",
       "price": 115,
       "variants": [],
+      "image": "assets/images/wa/tayebat_soya_1l.jpg",
       "available": true,
-      "image": "assets/images/wa/tayebat_soya_1l.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P063",
@@ -716,8 +927,11 @@
       "name": "دبس الرمان 380 جم",
       "price": 35,
       "variants": [],
+      "image": "assets/images/wa/tayebat_pomegranate_380.jpg",
       "available": true,
-      "image": "assets/images/wa/tayebat_pomegranate_380.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P064",
@@ -726,8 +940,11 @@
       "name": "دبس الرمان 1 لتر",
       "price": 115,
       "variants": [],
+      "image": "assets/images/wa/tayebat_pomegranate_1l.jpg",
       "available": true,
-      "image": "assets/images/wa/tayebat_pomegranate_1l.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P065",
@@ -736,8 +953,11 @@
       "name": "هوت صوص 380 جم",
       "price": 35,
       "variants": [],
+      "image": "assets/images/wa/tayebat_hot_380.jpg",
       "available": true,
-      "image": "assets/images/wa/tayebat_hot_380.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P066",
@@ -746,8 +966,11 @@
       "name": "خل بلسميك 380 جم",
       "price": 25,
       "variants": [],
+      "image": "assets/images/wa/tayebat_balsamic_380.jpg",
       "available": true,
-      "image": "assets/images/wa/tayebat_balsamic_380.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P067",
@@ -756,8 +979,11 @@
       "name": "بديل ليمون 380 جم",
       "price": 25,
       "variants": [],
+      "image": "assets/images/wa/tayebat_lemon_380.jpg",
       "available": true,
-      "image": "assets/images/wa/tayebat_lemon_380.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P068",
@@ -766,8 +992,11 @@
       "name": "صلصة دورو 650 جم",
       "price": 65,
       "variants": [],
+      "image": "assets/images/wa/durra_paste_650.jpg",
       "available": true,
-      "image": "assets/images/wa/durra_paste_650.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P069",
@@ -776,8 +1005,11 @@
       "name": "صلصة دورو 800 جم",
       "price": 85,
       "variants": [],
+      "image": "assets/images/wa/durra_paste_800.jpg",
       "available": true,
-      "image": "assets/images/wa/durra_paste_800.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P070",
@@ -786,8 +1018,11 @@
       "name": "صلصة بيتزا دورو 375 جم",
       "price": 35,
       "variants": [],
+      "image": "assets/images/wa/durra_pizza_375.jpg",
       "available": true,
-      "image": "assets/images/wa/durra_pizza_375.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P071",
@@ -796,8 +1031,11 @@
       "name": "خيار مخلل 720 جم",
       "price": 65,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P072",
@@ -806,8 +1044,11 @@
       "name": "هالبينو 720 جم",
       "price": 55,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P073",
@@ -816,8 +1057,11 @@
       "name": "ماشروم إيه إم آر 800 جم",
       "price": 75,
       "variants": [],
+      "image": "assets/images/official/amr_mushroom.jpg",
       "available": true,
-      "image": "assets/images/official/amr_mushroom.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P074",
@@ -826,8 +1070,11 @@
       "name": "سكر باكيت أبيض 1 ك",
       "price": 50,
       "variants": [],
+      "image": "assets/images/official/sugar_1k.jpg",
       "available": true,
-      "image": "assets/images/official/sugar_1k.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P075",
@@ -836,8 +1083,11 @@
       "name": "هوت شوكليت بريفا 250 جم",
       "price": 70,
       "variants": [],
+      "image": "assets/images/fb/hot_chocolate_prive.jpg",
       "available": true,
-      "image": "assets/images/fb/hot_chocolate_prive.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P076",
@@ -846,8 +1096,11 @@
       "name": "عسل أسود 350 جم",
       "price": 25,
       "variants": [],
+      "image": "assets/images/official/black_honey_350.jpg",
       "available": true,
-      "image": "assets/images/official/black_honey_350.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P077",
@@ -856,8 +1109,11 @@
       "name": "طحينة 500 جم",
       "price": 100,
       "variants": [],
+      "image": "assets/images/official/tahina_500.jpg",
       "available": true,
-      "image": "assets/images/official/tahina_500.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P078",
@@ -866,8 +1122,11 @@
       "name": "ذرة حلوة إيه إم آر 400 جم",
       "price": 40,
       "variants": [],
+      "image": "assets/images/official/amr_sweetcorn.jpg",
       "available": true,
-      "image": "assets/images/official/amr_sweetcorn.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P079",
@@ -876,8 +1135,11 @@
       "name": "كاكاو خام إسباني وزن ربع كيلو",
       "price": 150,
       "variants": [],
+      "image": "assets/images/official/cocoa_powder.jpg",
       "available": true,
-      "image": "assets/images/official/cocoa_powder.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P080",
@@ -886,8 +1148,11 @@
       "name": "كريم شانتيه خام جولدن باك ربع كيلو",
       "price": 90,
       "variants": [],
+      "image": "assets/images/official/chantilly_cream.jpg",
       "available": true,
-      "image": "assets/images/official/chantilly_cream.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:37:56.925583+00:00",
+      "is_featured": false
     },
     {
       "id": "P081",
@@ -896,8 +1161,11 @@
       "name": "سويتال 100 ظرف",
       "price": 80,
       "variants": [],
+      "image": "assets/images/official/sweetal_100.jpg",
       "available": true,
-      "image": "assets/images/official/sweetal_100.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P082",
@@ -906,8 +1174,11 @@
       "name": "استيفيا 100 ظرف",
       "price": 95,
       "variants": [],
+      "image": "assets/images/official/stevia_100.jpg",
       "available": true,
-      "image": "assets/images/official/stevia_100.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P083",
@@ -916,8 +1187,11 @@
       "name": "بسكويت روتس 1.5 ك",
       "price": 180,
       "variants": [],
+      "image": "assets/images/fb/choco_sweets_2.jpg",
       "available": true,
-      "image": "assets/images/fb/choco_sweets_2.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P084",
@@ -926,8 +1200,11 @@
       "name": "بسكويت أوريو 1.5 ك",
       "price": 175,
       "variants": [],
+      "image": "assets/images/fb/choco_sweets_2.jpg",
       "available": true,
-      "image": "assets/images/fb/choco_sweets_2.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P085",
@@ -939,8 +1216,11 @@
         "بني",
         "أبيض"
       ],
+      "image": "assets/images/fb/choco_sweets_2.jpg",
       "available": true,
-      "image": "assets/images/fb/choco_sweets_2.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P086",
@@ -949,8 +1229,11 @@
       "name": "ويفر رولر 2.5 ك",
       "price": 430,
       "variants": [],
+      "image": "assets/images/fb/choco_sweets_2.jpg",
       "available": true,
-      "image": "assets/images/fb/choco_sweets_2.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P087",
@@ -959,8 +1242,11 @@
       "name": "بسكويت أشكال",
       "price": 50,
       "variants": [],
+      "image": "assets/images/fb/choco_sweets_2.jpg",
       "available": true,
-      "image": "assets/images/fb/choco_sweets_2.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P088",
@@ -969,8 +1255,11 @@
       "name": "شوكو ستيكس 1 ك",
       "price": 175,
       "variants": [],
+      "image": "assets/images/fb/choco_sweets_2.jpg",
       "available": true,
-      "image": "assets/images/fb/choco_sweets_2.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P089",
@@ -982,8 +1271,11 @@
         "بارد",
         "حار"
       ],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P090",
@@ -995,8 +1287,11 @@
         "بارد",
         "حار"
       ],
+      "image": "assets/images/wa/franks_strips.jpg",
       "available": true,
-      "image": "assets/images/wa/franks_strips.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": true
     },
     {
       "id": "P091",
@@ -1008,8 +1303,11 @@
         "بارد",
         "حار"
       ],
+      "image": "assets/images/wa/smart_strips.jpg",
       "available": true,
-      "image": "assets/images/wa/smart_strips.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P092",
@@ -1021,8 +1319,11 @@
         "بارد",
         "حار"
       ],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P093",
@@ -1034,8 +1335,11 @@
         "بارد",
         "حار"
       ],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P094",
@@ -1047,8 +1351,11 @@
         "بارد",
         "حار"
       ],
+      "image": "assets/images/wa/franks_butterfly.jpg",
       "available": true,
-      "image": "assets/images/wa/franks_butterfly.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P095",
@@ -1057,8 +1364,11 @@
       "name": "برجر فراخ فرانكس 1 ك",
       "price": 205,
       "variants": [],
+      "image": "assets/images/fb/lunchbox_burger.jpg",
       "available": true,
-      "image": "assets/images/fb/lunchbox_burger.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P096",
@@ -1067,8 +1377,11 @@
       "name": "بيرجر لحم جامبو دايم 1.5 ك (15 قطعة)",
       "price": 280,
       "variants": [],
+      "image": "assets/images/fb/lunchbox_burger.jpg",
       "available": true,
-      "image": "assets/images/fb/lunchbox_burger.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P097",
@@ -1077,8 +1390,11 @@
       "name": "بيرجر لحم فرانكس 1 ك (10 قطع)",
       "price": 325,
       "variants": [],
+      "image": "assets/images/fb/lunchbox_burger.jpg",
       "available": true,
-      "image": "assets/images/fb/lunchbox_burger.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P098",
@@ -1087,8 +1403,11 @@
       "name": "بيرجر لحم محشي شيدر فرانكس 1 ك (7 قطع)",
       "price": 345,
       "variants": [],
+      "image": "assets/images/fb/lunchbox_burger.jpg",
       "available": true,
-      "image": "assets/images/fb/lunchbox_burger.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P099",
@@ -1097,8 +1416,11 @@
       "name": "بيرجر جاست فروزن سادة 800 جم",
       "price": 220,
       "variants": [],
+      "image": "assets/images/wa/justfrozen_burger.jpg",
       "available": true,
-      "image": "assets/images/wa/justfrozen_burger.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P100",
@@ -1107,8 +1429,11 @@
       "name": "بيرجر جاست فروزن محشي شيدر 800 جم",
       "price": 250,
       "variants": [],
+      "image": "assets/images/wa/justfrozen_burger.jpg",
       "available": true,
-      "image": "assets/images/wa/justfrozen_burger.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P101",
@@ -1117,8 +1442,11 @@
       "name": "بيرجر ميتكو الأسود 1 ك (20 قطعة)",
       "price": 225,
       "variants": [],
+      "image": "assets/images/fb/lunchbox_burger.jpg",
       "available": true,
-      "image": "assets/images/fb/lunchbox_burger.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:38:46.145443+00:00",
+      "is_featured": false
     },
     {
       "id": "P102",
@@ -1127,8 +1455,11 @@
       "name": "بيرجر ميتكو الأسود 1.5 ك (15 قطعة)",
       "price": 350,
       "variants": [],
+      "image": "assets/images/fb/lunchbox_burger.jpg",
       "available": true,
-      "image": "assets/images/fb/lunchbox_burger.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P103",
@@ -1137,8 +1468,11 @@
       "name": "هوت دوج سمارت 1 ك",
       "price": 185,
       "variants": [],
+      "image": "assets/images/official/hotdog_1k.jpg",
       "available": true,
-      "image": "assets/images/official/hotdog_1k.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P104",
@@ -1147,8 +1481,11 @@
       "name": "تيركي دايم فاكيوم 1/2 ك",
       "price": 145,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P105",
@@ -1157,8 +1494,11 @@
       "name": "سلامي دايم فاكيوم 1/2 ك",
       "price": 140,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P106",
@@ -1167,8 +1507,11 @@
       "name": "روزبيف دايم فاكيوم 1/2 ك",
       "price": 170,
       "variants": [],
+      "image": "assets/images/wa/dayem_roastbeef.jpg",
       "available": true,
-      "image": "assets/images/wa/dayem_roastbeef.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P107",
@@ -1177,8 +1520,11 @@
       "name": "بيف بيكون فاكيوم 1/2 ك",
       "price": 240,
       "variants": [],
+      "image": "assets/images/official/beef_bacon.jpg",
       "available": true,
-      "image": "assets/images/official/beef_bacon.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P108",
@@ -1187,8 +1533,11 @@
       "name": "حلقات بصل فرانكس 1 ك",
       "price": 115,
       "variants": [],
+      "image": "assets/images/official/onion_rings.jpg",
       "available": true,
-      "image": "assets/images/official/onion_rings.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P109",
@@ -1197,8 +1546,11 @@
       "name": "جمبري كريسبي سوجود 800 جم",
       "price": 525,
       "variants": [],
+      "image": "assets/images/official/crispy_shrimp.jpg",
       "available": true,
-      "image": "assets/images/official/crispy_shrimp.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P110",
@@ -1207,8 +1559,11 @@
       "name": "سمك فيليه ولعتين 1 ك",
       "price": 290,
       "variants": [],
+      "image": "assets/images/fb/fish_fillet_welatain.jpg",
       "available": true,
-      "image": "assets/images/fb/fish_fillet_welatain.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P111",
@@ -1217,8 +1572,11 @@
       "name": "فراخ متبلة بالأعشاب ولعتين 1 ك",
       "price": 300,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P112",
@@ -1227,8 +1585,11 @@
       "name": "شيش ولعتين 1 ك",
       "price": 275,
       "variants": [],
+      "image": "assets/images/official/welatain_shish.jpg",
       "available": true,
-      "image": "assets/images/official/welatain_shish.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P113",
@@ -1237,8 +1598,11 @@
       "name": "موتزاريلا متبلة سمارت 1 ك",
       "price": 170,
       "variants": [],
+      "image": "assets/images/fb/mozzarella_sticks.jpg",
       "available": true,
-      "image": "assets/images/fb/mozzarella_sticks.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P114",
@@ -1247,8 +1611,11 @@
       "name": "كوردون بلو فرانكس محشي شيدر 1 ك",
       "price": 225,
       "variants": [],
+      "image": "assets/images/fb/cordon_bleu.jpg",
       "available": true,
-      "image": "assets/images/fb/cordon_bleu.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": true
     },
     {
       "id": "P115",
@@ -1257,8 +1624,11 @@
       "name": "كوردون بلو سمارت محشي شيدر وروزبيف وزيتون 1 ك",
       "price": 215,
       "variants": [],
+      "image": "assets/images/fb/cordon_bleu.jpg",
       "available": true,
-      "image": "assets/images/fb/cordon_bleu.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P116",
@@ -1267,8 +1637,11 @@
       "name": "كفتة جاست فروزن مشوية على الفحم 800 جم",
       "price": 220,
       "variants": [],
+      "image": "assets/images/wa/justfrozen_kofta_800.jpg",
       "available": true,
-      "image": "assets/images/wa/justfrozen_kofta_800.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": true
     },
     {
       "id": "P117",
@@ -1277,8 +1650,11 @@
       "name": "كفتة هيلثي مشوية على الفحم 800 جم",
       "price": 185,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P118",
@@ -1287,8 +1663,11 @@
       "name": "كبدة إسكندراني سو جوود 400 جم",
       "price": 95,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P119",
@@ -1297,8 +1676,11 @@
       "name": "كبدة بالردة سو جوود 400 جم",
       "price": 110,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P120",
@@ -1307,8 +1689,11 @@
       "name": "ناجتس فرانكس 1 ك",
       "price": 195,
       "variants": [],
+      "image": "assets/images/wa/franks_nuggets.jpg",
       "available": true,
-      "image": "assets/images/wa/franks_nuggets.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P121",
@@ -1317,8 +1702,11 @@
       "name": "سجق سمارت 1 ك",
       "price": 235,
       "variants": [],
+      "image": "assets/images/fb/sausage_smart.jpg",
       "available": true,
-      "image": "assets/images/fb/sausage_smart.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": false
     },
     {
       "id": "P122",
@@ -1327,8 +1715,11 @@
       "name": "موتزاريلا الأطباء طبيعي 1 ك",
       "price": 185,
       "variants": [],
+      "image": "assets/images/wa/mozzarella_atibaa.jpg",
       "available": true,
-      "image": "assets/images/wa/mozzarella_atibaa.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:40:05.101109+00:00",
+      "is_featured": true
     },
     {
       "id": "P123",
@@ -1337,8 +1728,11 @@
       "name": "موتزاريلا الحمد نباتي 1 ك",
       "price": 150,
       "variants": [],
+      "image": "assets/images/official/mozzarella_vegan_1k.jpg",
       "available": true,
-      "image": "assets/images/official/mozzarella_vegan_1k.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P124",
@@ -1347,8 +1741,11 @@
       "name": "موتزاريلا الحمد طبيعي 1/2 ك",
       "price": 100,
       "variants": [],
+      "image": "assets/images/official/mozzarella_natural_500.jpg",
       "available": true,
-      "image": "assets/images/official/mozzarella_natural_500.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P125",
@@ -1357,8 +1754,11 @@
       "name": "موتزاريلا سترتشي بديل الطبيعي 1 ك",
       "price": 130,
       "variants": [],
+      "image": "assets/images/wa/mozzarella_stretchy.jpg",
       "available": true,
-      "image": "assets/images/wa/mozzarella_stretchy.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P126",
@@ -1367,8 +1767,11 @@
       "name": "ميكس ثلاثي الحمد 1 ك",
       "price": 145,
       "variants": [],
+      "image": "assets/images/official/cheese_mix_3.jpg",
       "available": true,
-      "image": "assets/images/official/cheese_mix_3.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P127",
@@ -1377,8 +1780,11 @@
       "name": "شيدر مبشور 500 جم",
       "price": 67,
       "variants": [],
+      "image": "assets/images/official/cheddar_shredded.jpg",
       "available": true,
-      "image": "assets/images/official/cheddar_shredded.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P128",
@@ -1387,8 +1793,11 @@
       "name": "رومي مبشور 500 جم",
       "price": 75,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P129",
@@ -1397,8 +1806,11 @@
       "name": "كريمة لباني 500 جم",
       "price": 45,
       "variants": [],
+      "image": "assets/images/wa/cream_ghazi.jpg",
       "available": true,
-      "image": "assets/images/wa/cream_ghazi.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P130",
@@ -1411,8 +1823,11 @@
         "رفيعة",
         "كرينكل"
       ],
+      "image": "assets/images/wa/fries_crinkle.jpg",
       "available": true,
-      "image": "assets/images/wa/fries_crinkle.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P131",
@@ -1424,8 +1839,11 @@
         "بارد",
         "حار"
       ],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P132",
@@ -1434,8 +1852,11 @@
       "name": "صوص سترتشي 1 ك",
       "price": 130,
       "variants": [],
+      "image": "assets/images/fb/cheddar_stretchy.jpg",
       "available": true,
-      "image": "assets/images/fb/cheddar_stretchy.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": true
     },
     {
       "id": "P133",
@@ -1444,8 +1865,11 @@
       "name": "صوص شيدر الحمد 200 جم",
       "price": 30,
       "variants": [],
+      "image": "assets/images/wa/alhamad_cheddar.jpg",
       "available": true,
-      "image": "assets/images/wa/alhamad_cheddar.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P134",
@@ -1454,8 +1878,11 @@
       "name": "صوص شيدر الحمد 1/2 ك",
       "price": 65,
       "variants": [],
+      "image": "assets/images/wa/alhamad_cheddar.jpg",
       "available": true,
-      "image": "assets/images/wa/alhamad_cheddar.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P135",
@@ -1464,8 +1891,11 @@
       "name": "صوص ميلكانا 900 جم",
       "price": 210,
       "variants": [],
+      "image": "assets/images/fb/sauce_texas_cheddar_1.jpg",
       "available": true,
-      "image": "assets/images/fb/sauce_texas_cheddar_1.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P136",
@@ -1474,8 +1904,11 @@
       "name": "كيس خبز فيينا 23 سم سادة (2 لقمة)",
       "price": 18,
       "variants": [],
+      "image": "assets/images/wa/vienna_plain.jpg",
       "available": true,
-      "image": "assets/images/wa/vienna_plain.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P137",
@@ -1484,8 +1917,11 @@
       "name": "كيس خبز فيينا 23 سم بسمسم (5 لقمة)",
       "price": 18,
       "variants": [],
+      "image": "assets/images/wa/vienna_sesame.jpg",
       "available": true,
-      "image": "assets/images/wa/vienna_sesame.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:17.618742+00:00",
+      "is_featured": false
     },
     {
       "id": "P138",
@@ -1497,8 +1933,11 @@
         "بسمسم",
         "ذرة"
       ],
+      "image": "assets/images/wa/kaiser_sesame.jpg",
       "available": true,
-      "image": "assets/images/wa/kaiser_sesame.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P139",
@@ -1507,8 +1946,11 @@
       "name": "كيس خبز كايزر جامبو سادة (6 لقمة)",
       "price": 45,
       "variants": [],
+      "image": "assets/images/wa/kaiser_plain.jpg",
       "available": true,
-      "image": "assets/images/wa/kaiser_plain.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P140",
@@ -1517,8 +1959,11 @@
       "name": "كيس خبز كايزر بريوش (6 لقمة)",
       "price": 55,
       "variants": [],
+      "image": "assets/images/fb/bakery_burger_bun.jpg",
       "available": true,
-      "image": "assets/images/fb/bakery_burger_bun.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P141",
@@ -1527,8 +1972,11 @@
       "name": "كيس عيش تورتيلا صغير (5 لقمة)",
       "price": 30,
       "variants": [],
+      "image": "assets/images/wa/tortilla_small.jpg",
       "available": true,
-      "image": "assets/images/wa/tortilla_small.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P142",
@@ -1537,8 +1985,11 @@
       "name": "كيس عيش تورتيلا كبير (5 لقمة)",
       "price": 40,
       "variants": [],
+      "image": "assets/images/wa/tortilla_large_black.jpg",
       "available": true,
-      "image": "assets/images/wa/tortilla_large_black.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P143",
@@ -1547,8 +1998,11 @@
       "name": "كيس عيش تورتيلا دايت (5 لقمة)",
       "price": 40,
       "variants": [],
+      "image": "assets/images/wa/tortilla_diet.jpg",
       "available": true,
-      "image": "assets/images/wa/tortilla_diet.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P144",
@@ -1557,8 +2011,11 @@
       "name": "تورتيلا شيبس 100 جم",
       "price": 15,
       "variants": [],
+      "image": "assets/images/official/tortilla_chips.jpg",
       "available": true,
-      "image": "assets/images/official/tortilla_chips.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P145",
@@ -1567,8 +2024,11 @@
       "name": "رايز كيك 16 ق",
       "price": 35,
       "variants": [],
+      "image": "assets/images/wa/rice_cake.jpg",
       "available": true,
-      "image": "assets/images/wa/rice_cake.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P146",
@@ -1577,8 +2037,11 @@
       "name": "عيش كريب 7 لقمة",
       "price": 30,
       "variants": [],
+      "image": "assets/images/wa/crepe_bread.jpg",
       "available": true,
-      "image": "assets/images/wa/crepe_bread.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P147",
@@ -1587,8 +2050,11 @@
       "name": "وافل 3 ق",
       "price": 45,
       "variants": [],
+      "image": "assets/images/wa/waffle_3pcs.jpg",
       "available": true,
-      "image": "assets/images/wa/waffle_3pcs.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P148",
@@ -1603,8 +2069,11 @@
         "هوهوز",
         "كراميل"
       ],
+      "image": "assets/images/fb/ice_cream_dandorma.jpg",
       "available": true,
-      "image": "assets/images/fb/ice_cream_dandorma.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P149",
@@ -1626,8 +2095,11 @@
         "بطيخ",
         "جوافة"
       ],
+      "image": "assets/images/wa/icecream_vanilla.jpg",
       "available": true,
-      "image": "assets/images/wa/icecream_vanilla.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P150",
@@ -1649,8 +2121,11 @@
         "بطيخ",
         "جوافة"
       ],
+      "image": "assets/images/fb/ice_cream_dandorma.jpg",
       "available": true,
-      "image": "assets/images/fb/ice_cream_dandorma.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P151",
@@ -1659,8 +2134,11 @@
       "name": "تتبيلة شاورما دجاج 1/8 ك",
       "price": 18,
       "variants": [],
+      "image": "assets/images/wa/weals_chicken_shawarma.jpg",
       "available": true,
-      "image": "assets/images/wa/weals_chicken_shawarma.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P152",
@@ -1669,8 +2147,11 @@
       "name": "تتبيلة بروست بارد 1/8 ك",
       "price": 18,
       "variants": [],
+      "image": "assets/images/wa/weals_broast_original.jpg",
       "available": true,
-      "image": "assets/images/wa/weals_broast_original.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P153",
@@ -1679,8 +2160,11 @@
       "name": "تتبيلة بروست حار 1/8 ك",
       "price": 21,
       "variants": [],
+      "image": "assets/images/wa/weals_broast_spicy.jpg",
       "available": true,
-      "image": "assets/images/wa/weals_broast_spicy.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:41:48.123068+00:00",
+      "is_featured": false
     },
     {
       "id": "P154",
@@ -1689,8 +2173,11 @@
       "name": "تتبيلة دجاج فرن 1/8 ك",
       "price": 21,
       "variants": [],
+      "image": "assets/images/wa/weals_roasted_chicken.jpg",
       "available": true,
-      "image": "assets/images/wa/weals_roasted_chicken.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P155",
@@ -1699,8 +2186,11 @@
       "name": "تتبيلة كفتة 1/8 ك",
       "price": 20,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P156",
@@ -1709,8 +2199,11 @@
       "name": "تتبيلة لحمة مشوية 1/8 ك",
       "price": 21,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P157",
@@ -1719,8 +2212,11 @@
       "name": "تتبيلة حواوشي 1/8 ك",
       "price": 21,
       "variants": [],
+      "image": "assets/images/wa/weals_hawawshi.jpg",
       "available": true,
-      "image": "assets/images/wa/weals_hawawshi.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P158",
@@ -1729,8 +2225,11 @@
       "name": "تتبيلة البيرجر 1/8 ك",
       "price": 21,
       "variants": [],
+      "image": "assets/images/wa/weals_burger_mix.jpg",
       "available": true,
-      "image": "assets/images/wa/weals_burger_mix.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P159",
@@ -1739,8 +2238,11 @@
       "name": "تتبيلة أرز صيادية 1/8 ك",
       "price": 16,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P160",
@@ -1749,8 +2251,11 @@
       "name": "تتبيلة أرز زعفران 1/8 ك",
       "price": 16,
       "variants": [],
+      "image": "assets/images/wa/weals_saffron_rice.jpg",
       "available": true,
-      "image": "assets/images/wa/weals_saffron_rice.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P161",
@@ -1759,8 +2264,11 @@
       "name": "مرقة خضروات 1/8 ك",
       "price": 15,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P162",
@@ -1769,8 +2277,11 @@
       "name": "مرقة لحم 1/8 ك",
       "price": 15,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P163",
@@ -1779,8 +2290,11 @@
       "name": "مرقة دجاج 1/8 ك",
       "price": 15,
       "variants": [],
+      "image": "assets/images/wa/weals_chicken_stock.jpg",
       "available": true,
-      "image": "assets/images/wa/weals_chicken_stock.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P164",
@@ -1789,8 +2303,11 @@
       "name": "توابل السبع بهارات 1/8 ك",
       "price": 41,
       "variants": [],
+      "image": "assets/images/wa/weals_seven_spices.jpg",
       "available": true,
-      "image": "assets/images/wa/weals_seven_spices.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P165",
@@ -1799,8 +2316,11 @@
       "name": "تتبيلة أرز كبسة 1/8 ك",
       "price": 16,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P166",
@@ -1809,8 +2329,11 @@
       "name": "تتبيلة كبدة 1/8 ك",
       "price": 20,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P167",
@@ -1819,8 +2342,11 @@
       "name": "تتبيلة صوص البيتزا 1/8 ك",
       "price": 16,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P168",
@@ -1829,8 +2355,11 @@
       "name": "تتبيلة شاورما اللحمة 1/8 ك",
       "price": 21,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P169",
@@ -1839,8 +2368,11 @@
       "name": "بودرة بصل 1/8 ك",
       "price": 22,
       "variants": [],
+      "image": "assets/images/wa/weals_onion_powder.jpg",
       "available": true,
-      "image": "assets/images/wa/weals_onion_powder.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:12.266227+00:00",
+      "is_featured": false
     },
     {
       "id": "P170",
@@ -1849,8 +2381,11 @@
       "name": "بودرة الثوم 1/8 ك",
       "price": 16,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P171",
@@ -1859,8 +2394,11 @@
       "name": "تتبيلة فاهيتا 1/8 ك",
       "price": 21,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P172",
@@ -1869,8 +2407,11 @@
       "name": "تتبيلة فراخ مشوية / شيش 1/8 ك",
       "price": 20,
       "variants": [],
+      "image": "",
       "available": true,
-      "image": ""
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P173",
@@ -1879,8 +2420,11 @@
       "name": "تتبيلة تكا 1/8 ك",
       "price": 21,
       "variants": [],
+      "image": "assets/images/wa/weals_chicken_tikka.jpg",
       "available": true,
-      "image": "assets/images/wa/weals_chicken_tikka.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P174",
@@ -1889,8 +2433,11 @@
       "name": "تتبيلة ديمي جلاس 1/8 ك",
       "price": 25,
       "variants": [],
+      "image": "assets/images/wa/weals_demi_glace.jpg",
       "available": true,
-      "image": "assets/images/wa/weals_demi_glace.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P175",
@@ -1899,8 +2446,11 @@
       "name": "رقاق طري 1/2 ك",
       "price": 30,
       "variants": [],
+      "image": "assets/images/wa/bayoumi_roqaq.jpg",
       "available": true,
-      "image": "assets/images/wa/bayoumi_roqaq.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P176",
@@ -1909,8 +2459,11 @@
       "name": "سمبوسك 1/2 ك",
       "price": 50,
       "variants": [],
+      "image": "assets/images/wa/bayoumi_sambosa.jpg",
       "available": true,
-      "image": "assets/images/wa/bayoumi_sambosa.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P177",
@@ -1919,8 +2472,11 @@
       "name": "سبرنج رول",
       "price": 50,
       "variants": [],
+      "image": "assets/images/wa/bayoumi_springroll.jpg",
       "available": true,
-      "image": "assets/images/wa/bayoumi_springroll.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P178",
@@ -1929,8 +2485,11 @@
       "name": "جلاش 1/2 ك",
       "price": 25,
       "variants": [],
+      "image": "assets/images/wa/bayoumi_gollash.jpg",
       "available": true,
-      "image": "assets/images/wa/bayoumi_gollash.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P179",
@@ -1939,8 +2498,11 @@
       "name": "ميني بيتزا نصف مطهية 21 ق",
       "price": 45,
       "variants": [],
+      "image": "assets/images/fb/mychef_2.jpg",
       "available": true,
-      "image": "assets/images/fb/mychef_2.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P180",
@@ -1949,8 +2511,11 @@
       "name": "بيتزا نصف مطهية 3 ق",
       "price": 35,
       "variants": [],
+      "image": "assets/images/fb/mychef_2.jpg",
       "available": true,
-      "image": "assets/images/fb/mychef_2.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P181",
@@ -1959,8 +2524,11 @@
       "name": "أم علي 1/2 ك",
       "price": 40,
       "variants": [],
+      "image": "assets/images/wa/mychef_omali.jpg",
       "available": true,
-      "image": "assets/images/wa/mychef_omali.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P182",
@@ -1969,8 +2537,11 @@
       "name": "بسكوت بالزبدة 1/2 ك",
       "price": 75,
       "variants": [],
+      "image": "assets/images/wa/mychef_butter_biscuit.jpg",
       "available": true,
-      "image": "assets/images/wa/mychef_butter_biscuit.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P183",
@@ -1979,8 +2550,11 @@
       "name": "سينابون جاهز 6 ق",
       "price": 55,
       "variants": [],
+      "image": "assets/images/fb/mychef_3.jpg",
       "available": true,
-      "image": "assets/images/fb/mychef_3.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     },
     {
       "id": "P184",
@@ -1989,8 +2563,11 @@
       "name": "دونتس جاهز 6 ق",
       "price": 55,
       "variants": [],
+      "image": "assets/images/wa/mychef_donuts.jpg",
       "available": true,
-      "image": "assets/images/wa/mychef_donuts.jpg"
+      "is_archived": false,
+      "updated_at": "2026-12-10T14:42:34.812478+00:00",
+      "is_featured": false
     }
   ]
 }

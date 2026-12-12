@@ -7,13 +7,21 @@
   const BATCH_SIZE = 24;
 
   const CAT_HERO_IMG = {
-    sauces: 'assets/images/fb/good_france_sauces.jpg',
-    frozen: 'assets/images/fb/cordon_bleu.jpg',
-    cheese_potato: 'assets/images/wa/mozzarella_stretchy.jpg',
+    strips_crispy: 'assets/images/fb/cordon_bleu.jpg',
+    burgers: 'assets/images/fb/lunchbox_burger.jpg',
+    frozen_meats: 'assets/images/fb/kofta_just_frozen.jpg',
+    seafood: 'assets/images/fb/fish_fillet_welatain.jpg',
+    fries: 'assets/images/wa/fries_crinkle.jpg',
+    cheeses: 'assets/images/wa/mozzarella_stretchy.jpg',
+    savory_sauces: 'assets/images/fb/good_france_sauces.jpg',
+    cooking_sauces: 'assets/images/wa/tayebat_pomegranate_1l.jpg',
+    chocolate_topping: 'assets/images/wa/rotus_spread_350.jpg',
+    biscuits_desserts: 'assets/images/wa/mychef_donuts.jpg',
     bakery: 'assets/images/wa/kaiser_sesame.jpg',
-    chocolate_sweets: 'assets/images/fb/choco_sweets_1.jpg',
+    pastry_bayoumi: 'assets/images/wa/bayoumi_sambosa.jpg',
     ice_cream: 'assets/images/wa/icecream_vanilla.jpg',
-    spices_misc: 'assets/images/wa/weals_seven_spices.jpg'
+    spices: 'assets/images/wa/weals_seven_spices.jpg',
+    pantry_misc: 'assets/images/official/heinz_tuna_chunks.jpg'
   };
 
   let state = {

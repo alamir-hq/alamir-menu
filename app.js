@@ -744,14 +744,14 @@
       saveJson(LAST_ORDER_KEY, state.cart);
 
       const lines = [
-        `🛒 *طلب مبدئي — ${state.store.name || 'الأمير للتجارة والتوزيع'}*`,
+        '🛒 *طلب جديد*',
         name ? `👤 الاسم: ${name}` : null,
         '━━━━━━━━━━━━━━',
         ...state.cart.map((c, i) => `${i + 1}. ${c.name}${c.variant ? ` (${c.variant})` : ''} × ${c.qty} = ${c.price * c.qty} ج.م`),
         '━━━━━━━━━━━━━━',
         `💰 *الإجمالي التقديري: ${total} ج.م*`,
         notes ? `📝 ملاحظات: ${notes}` : null,
-        `_الأسعار قابلة للتغيير • آخر تحديث: ${dt}_`
+        'لحظات وحد من الفرع هيرد على حضرتك ♥️'
       ].filter(Boolean);
 
       const url = `https://wa.me/${target}?text=${encodeURIComponent(lines.join('\n'))}`;
